@@ -202,7 +202,7 @@ footer.foot [hidden]{display:none}
  footer.foot{padding:8px 0}
  #faq{break-before:page}
 }
-</style></head><body><a class="skip" href="#main">Skip to main content</a><div id="lbar" aria-hidden="true"></div>
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314b8a6'/%3E%3Cstop offset='1' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url%28%23g%29'/%3E%3Cpath d='M17 14l7 7 8-11 8 11 7-7-3 12H20z' fill='%23fcd34d'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='32' cy='46' rx='11' ry='8'/%3E%3Cellipse cx='17' cy='37' rx='4.2' ry='5.5'/%3E%3Cellipse cx='26' cy='31' rx='4.2' ry='5.5'/%3E%3Cellipse cx='38' cy='31' rx='4.2' ry='5.5'/%3E%3Cellipse cx='47' cy='37' rx='4.2' ry='5.5'/%3E%3C/g%3E%3C/svg%3E"><style>.rlb{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}.tl,.pd{background:rgba(128,128,128,.12);border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:10px 12px}.tl .tt{font-weight:600;margin-bottom:6px}.tl .w{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:8px;background:rgba(252,211,77,.18);border:1px solid #d4a017}.tl .o{display:flex;justify-content:space-between;gap:8px;padding:2px 8px;font-size:.9em;opacity:.85}.pods{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:8px 0}.pd{flex:1 1 180px;text-align:center}.pd.g{border-color:#d4a017;background:rgba(252,211,77,.2);padding:16px 12px}.pd .e{font-size:2em;line-height:1.1}.pd.g .e{font-size:2.8em}.pd b{display:block;font-size:1.1em}</style></head><body><a class="skip" href="#main">Skip to main content</a><div id="lbar" aria-hidden="true"></div>
 <header class="site" id="top"><div class="hin">
  <a class="brand" href="#top">Admin Panel</a>
  <nav id="nav" aria-label="Main">
@@ -325,6 +325,8 @@ footer.foot [hidden]{display:none}
   <div class="card"><h2>Purchases by bag size</h2><div class="ch"><canvas id="p4"></canvas></div></div>
   <div class="card"><h2>Top 10 products purchased</h2><div class="ch"><canvas id="p5"></canvas></div></div>
   <div class="card"><h2>Purchases over time</h2><div class="ch"><canvas id="p6"></canvas></div></div>
+  <div class="card"><h2>Purchases by life stage</h2><div class="ch"><canvas id="p7"></canvas></div></div>
+  <div class="card w"><h2>By life stage</h2><div class="tw"><table id="tp4"></table></div></div>
   <div class="card w"><h2>By product line</h2><div class="tw"><table id="tp1"></table></div></div>
   <div class="card w"><h2>By product (top 100)</h2><div class="tw"><table id="tp2"></table></div></div>
   <div class="card w"><h2>What NCs plan and what stores and vets recommend</h2><div class="tw"><table id="tp3"></table></div></div>
@@ -337,7 +339,8 @@ footer.foot [hidden]{display:none}
   <div class="card"><h2>Coupons validated</h2><div class="ch"><canvas id="r1"></canvas></div></div>
   <div class="card"><h2>Unique customers</h2><div class="ch"><canvas id="r2"></canvas></div></div>
   <div class="card w"><h2>Outlets, coupons, customers and products</h2><div class="tw"><table id="rt"></table></div></div>
-  <div class="card w"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Fix HQ by hand</h2><span class="st" id="rrn"></span><label class="st"><input type="checkbox" id="rcity" checked> Apply to the whole city</label><input id="rvq" placeholder="Search outlet or city" aria-label="Search outlets to fix"><button id="rclrm">Clear all manual HQs</button><span class="st" id="rrmsg" role="status"></span></div><p class="st">Pick an HQ for an outlet; its RBM/ABM follows from the HQ sheet. With the box ticked, other outlets in the same city are placed the same way. Choices are saved in this browser and go into the backup and the team export. Outlets that look misplaced are listed too.</p><div class="tw"><table id="rrt"></table></div></div>
+  <div class="card w"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Who sells the most 👑</h2><select id="rdim" aria-label="Rank by"><option value="l">By product line</option><option value="p">By product</option><option value="s">By life stage</option></select><select id="rmet" aria-label="Measure"><option value="b">Bags</option><option value="k">Kg</option></select><span class="st">Credited to the territory where the bag was bought; unmapped outlets are not ranked.</span></div><div class="pods" id="rpod"></div><p class="st" id="rcr"></p><div class="rlb" id="rlb"></div><p><button id="rlm" hidden>Show more</button></p></div>
+<div class="card w" id="rfix"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Fix HQ by hand</h2><span class="st" id="rrn"></span><label class="st"><input type="checkbox" id="rcity" checked> Apply to the whole city</label><input id="rvq" placeholder="Search outlet or city" aria-label="Search outlets to fix"><button id="rclrm">Clear all manual HQs</button><span class="st" id="rrmsg" role="status"></span></div><p class="st">Pick an HQ for an outlet; its RBM/ABM follows from the HQ sheet. With the box ticked, other outlets in the same city are placed the same way. Choices are saved in this browser and go into the backup and the team export. Outlets that look misplaced are listed too.</p><div class="tw"><table id="rrt"></table></div></div>
 <div class="card w"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Detail</h2><select id="rsel" aria-label="Detail view"><option value="c">Coupons: created by, used at, customer, product</option><option value="o">Outlets</option><option value="u">Customers</option><option value="p">Products</option></select><input id="rq" placeholder="Search this table" aria-label="Search this table"><span class="st" id="rcnt"></span></div><div class="tw"><table id="rd"></table></div><p><button id="rmore">Show more</button></p></div>
  </div></div>
 <div id="empty">Nothing loaded yet.</div>
@@ -357,7 +360,7 @@ footer.foot [hidden]{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-const TEAM=true;
+const TEAM=false;
 const $=s=>document.querySelector(s),g=(r,k)=>String(r[k]??'').trim(),nf=n=>Math.round(n).toLocaleString('en-IN');
 const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));
 function busy(t){const s=$('#status');s.className='';s.innerHTML='<i class="spin" aria-hidden="true"></i><span></span>';s.lastChild.textContent=t;s.hidden=false;const m=$('#empty');if(!m.hidden)m.textContent=t}
@@ -705,13 +708,13 @@ $('#rstr').onclick=()=>$('#rf').click();
 $('#rf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('#xmsg');try{busy('Reading backup…');await tick();let buf=await f.arrayBuffer();const u=new Uint8Array(buf);if(u[0]==0x1f&&u[1]==0x8b)buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  const o=JSON.parse(new TextDecoder().decode(buf));if(!o.files)throw 0;for(const k of Object.keys(o.files)){if(!KN[k])continue;raw[k]=o.files[k].rows;M[k]={name:o.files[k].name,t:Date.now()};try{await dbp('readwrite',s=>s.put({name:o.files[k].name,rows:raw[k],t:Date.now()},k))}catch(_){}}
  fstat();savedUI();await safeBuild('Restoring backup…');m.textContent='Backup restored.'}catch(x){m.textContent='That file is not a valid backup.';fail('That file is not a valid backup.')}e.target.value=''};
-let PF={s:'All',l:'All',p:'All',n:'All',o:'All'},XP=null;
+let PF={s:'All',l:'All',p:'All',n:'All',o:'All',g:'All'},XP=null;
 const spOf=l=>/feline/i.test(l)?'cat':'dog',r1=x=>Math.round(x*10)/10;
-function renderP(){const K=$('#pk');
+function renderP(){const K=$('#pk'),lsx=x=>rLS(x.pl,x.pr||'');
  if(!C.pd||!C.pd.length){K.innerHTML='<div class="card">Load the proposal vouchers and prescription vouchers files to see product analytics.</div>';$('#pf').innerHTML='';return}
  const sl=(k,lab,a,sv)=>msBtn('p:'+k,lab,a,sv,v=>{SETP[k](v);slow(renderP,'Updating products\u2026')}),uq=f=>[...new Set(C.pd.map(f).filter(Boolean))].sort();
- $('#pf').innerHTML=sl('s','Source',['Proposal','Prescription'],PF.s)+sl('l','Product line',uq(x=>x.pl),PF.l)+sl('p','Species',['dog','cat'],PF.p)+sl('n','NC',uq(x=>x.nc),PF.n)+sl('o','Outlet type',['GC','Store','Vet','Breeder','Groomer'],PF.o)+'<button id="pclr">Clear filters</button><button class="pri" id="xlp">Download Excel</button>';
- const ok2=x=>inS(PF.s,x.src)&&inS(PF.l,x.pl)&&inS(PF.p,x.sp)&&inS(PF.n,x.nc);
+ $('#pf').innerHTML=sl('s','Source',['Proposal','Prescription'],PF.s)+sl('l','Product line',uq(x=>x.pl),PF.l)+sl('p','Species',['dog','cat'],PF.p)+sl('g','Life stage',['Puppy','Kitten','Adult','All life stages'],PF.g)+sl('n','NC',uq(x=>x.nc),PF.n)+sl('o','Outlet type',['GC','Store','Vet','Breeder','Groomer'],PF.o)+'<button id="pclr">Clear filters</button><button class="pri" id="xlp">Download Excel</button>';
+ const ok2=x=>inS(PF.s,x.src)&&inS(PF.l,x.pl)&&inS(PF.p,x.sp)&&inS(PF.g,lsx(x))&&inS(PF.n,x.nc);
  const US=C.pd.filter(x=>x.st=='used'&&ok2(x)&&(PF.o=='All'||(x.o&&PF.o.includes(x.o.cat)))&&inP((x.ua||'').slice(0,10))),CR=C.pd.filter(x=>x.src=='Proposal'&&ok2(x)&&inP(x.cr.slice(0,10)));
  const cnt=(L,f)=>{const m={};L.forEach(x=>{const k=f(x);m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
  const kg=US.reduce((s,x)=>s+x.bg,0),disc=US.reduce((s,x)=>s+(x.amt||0),0),cu=CR.filter(x=>x.st=='used').length,tl=cnt(US,x=>x.pl)[0];
@@ -725,20 +728,22 @@ function renderP(){const K=$('#pk');
  const tp=cnt(US,x=>x.pr).slice(0,10);mk('p5','bar',{labels:tp.map(a=>a[0]),datasets:[{label:'Bags',backgroundColor:'#2563eb',data:tp.map(a=>a[1])}]},{indexAxis:'y'});
  const per=[...new Set(US.map(x=>gb((x.ua||'').slice(0,10))).filter(Boolean))].sort();mk('p6','bar',{labels:per,datasets:['Proposal','Prescription'].map(s=>({label:s,backgroundColor:VTC[s],data:per.map(p=>US.filter(x=>x.src==s&&gb(x.ua.slice(0,10))==p).length)}))},stk());
  const tbl=(el,H,R,nt)=>{$(el).innerHTML=`<thead><tr>${H.map((h,i)=>`<th${i>=nt?' class="r"':''}>${h}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map((c,i)=>`<td${i>=nt?' class="r"':''}>${typeof c=='number'?nf(c):xs(c)}</td>`).join('')}</tr>`).join('')}</tbody>`};
+ const LST=['Puppy','Kitten','Adult','All life stages'];mk('p7','bar',{labels:LST,datasets:['Proposal','Prescription'].map(s=>({label:s,backgroundColor:VTC[s],data:LST.map(l=>US.filter(x=>x.src==s&&lsx(x)==l).length)}))},stk());
+ tbl('#tp4',['Life stage','Bags purchased','Share','From proposals','From prescriptions','Kg','Discount (\u20b9)','Proposal vouchers created','Used'],LST.map(l=>{const u=US.filter(x=>lsx(x)==l),c=CR.filter(x=>lsx(x)==l),cu2=c.filter(x=>x.st=='used').length;return[l,u.length,US.length?Math.round(u.length/US.length*100)+'%':'\u2013',u.filter(x=>x.src=='Proposal').length,u.filter(x=>x.src=='Prescription').length,r1(u.reduce((s,x)=>s+x.bg,0)),u.reduce((s,x)=>s+(x.amt||0),0),c.length,c.length?Math.round(cu2/c.length*100)+'%':'\u2013']}).filter(r=>r[1]||r[7]),1);
  const lset=[...new Set([...US.map(x=>x.pl),...CR.map(x=>x.pl)])].filter(Boolean).sort();
  tbl('#tp1',['Product line','Species','Bags purchased','From proposals','From prescriptions','Kg','Discount (\u20b9)','Proposal vouchers created','Used'],lset.map(l=>{const u=US.filter(x=>x.pl==l),c=CR.filter(x=>x.pl==l),cu2=c.filter(x=>x.st=='used').length;return[l,spOf(l),u.length,u.filter(x=>x.src=='Proposal').length,u.filter(x=>x.src=='Prescription').length,r1(u.reduce((s,x)=>s+x.bg,0)),u.reduce((s,x)=>s+(x.amt||0),0),c.length,c.length?Math.round(cu2/c.length*100)+'%':'\u2013']}).sort((a,b)=>b[2]-a[2]),2);
  const pks=[...new Set([...US,...CR].map(x=>x.pl+'|'+x.pr))];
- tbl('#tp2',['Product line','Product','Bags purchased','Kg','Discount (\u20b9)','Proposal vouchers created','Used'],pks.map(k=>{const i=k.indexOf('|'),l=k.slice(0,i),p=k.slice(i+1),u=US.filter(x=>x.pl==l&&x.pr==p),c=CR.filter(x=>x.pl==l&&x.pr==p),cu2=c.filter(x=>x.st=='used').length;return[l,p,u.length,r1(u.reduce((s,x)=>s+x.bg,0)),u.reduce((s,x)=>s+(x.amt||0),0),c.length,c.length?Math.round(cu2/c.length*100)+'%':'\u2013']}).sort((a,b)=>b[2]-a[2]).slice(0,100),2);
- const EV=C.ev.filter(e=>e.pl&&inP(e.d)&&inS(PF.l,e.pl)&&inS(PF.p,spOf(e.pl))&&inS(PF.n,e.nc)&&inS(PF.s,e.kind=='Nutrition plan'?'Proposal':'Prescription'));
+ tbl('#tp2',['Product line','Product','Life stage','Bags purchased','Kg','Discount (\u20b9)','Proposal vouchers created','Used'],pks.map(k=>{const i=k.indexOf('|'),l=k.slice(0,i),p=k.slice(i+1),u=US.filter(x=>x.pl==l&&x.pr==p),c=CR.filter(x=>x.pl==l&&x.pr==p),cu2=c.filter(x=>x.st=='used').length;return[l,p,rLS(l,p),u.length,r1(u.reduce((s,x)=>s+x.bg,0)),u.reduce((s,x)=>s+(x.amt||0),0),c.length,c.length?Math.round(cu2/c.length*100)+'%':'\u2013']}).sort((a,b)=>b[3]-a[3]).slice(0,100),3);
+ const EV=C.ev.filter(e=>e.pl&&inP(e.d)&&inS(PF.l,e.pl)&&inS(PF.p,spOf(e.pl))&&inS(PF.g,rLS(e.pl,e.pr||''))&&inS(PF.n,e.nc)&&inS(PF.s,e.kind=='Nutrition plan'?'Proposal':'Prescription'));
  tbl('#tp3',['Product line','Species','Plans by NCs','Recommendations by stores and vets','Validated','Validated share'],[...new Set(EV.map(e=>e.pl))].sort().map(l=>{const a=EV.filter(e=>e.pl==l),p=a.filter(e=>e.kind=='Nutrition plan').length,v=a.filter(e=>e.ok).length;return[l,spOf(l),p,a.length-p,v,a.length?Math.round(v/a.length*100)+'%':'\u2013']}).sort((a,b)=>b[2]+b[3]-a[2]-a[3]),2);
  XP={US,CR}}
 function exportP(){if(!XP)return;const A=XLSX.utils.aoa_to_sheet,{US,CR}=XP;
- xdl([['Filters',fl([['Dates',$('#d-n').textContent],['Source',sLbl(PF.s)],['Product line',sLbl(PF.l)],['Species',sLbl(PF.p)],['NC',sLbl(PF.n)],['Outlet type',sLbl(PF.o)]])],['By product line',ts($('#tp1'))],['By product',ts($('#tp2'))],['Planned & recommended',ts($('#tp3'))],
-  ['Purchases',A([['Validated on','Voucher code','Source','Product line','Product','Species','Bag (kg)','Discount','Voucher created','NC','Validated at','Outlet type'],...US.map(x=>[x.ua,x.code,x.src,x.pl,x.pr,x.sp,x.bg,x.amt||0,x.cr,x.nc,x.o?x.o.name:(x.nm||''),x.o?x.o.cat:''])])],
-  ['Proposal vouchers',A([['Voucher code','Status','Product line','Product','Bag (kg)','Amount','Created','Used on','NC'],...CR.map(x=>[x.code,x.st,x.pl,x.pr,x.bg,x.amt,x.cr,x.ua||'',x.nc])])]],'products-report-'+new Date().toISOString().slice(0,10)+'.xlsx')}
-const SETP={s:v=>PF.s=v,l:v=>PF.l=v,p:v=>PF.p=v,n:v=>PF.n=v,o:v=>PF.o=v};
+ xdl([['Filters',fl([['Dates',$('#d-n').textContent],['Source',sLbl(PF.s)],['Product line',sLbl(PF.l)],['Species',sLbl(PF.p)],['NC',sLbl(PF.n)],['Outlet type',sLbl(PF.o)],['Life stage',sLbl(PF.g)]])],['By life stage',ts($('#tp4'))],['By product line',ts($('#tp1'))],['By product',ts($('#tp2'))],['Planned & recommended',ts($('#tp3'))],
+  ['Purchases',A([['Validated on','Voucher code','Source','Product line','Product','Life stage','Species','Bag (kg)','Discount','Voucher created','NC','Validated at','Outlet type'],...US.map(x=>[x.ua,x.code,x.src,x.pl,x.pr,rLS(x.pl,x.pr||''),x.sp,x.bg,x.amt||0,x.cr,x.nc,x.o?x.o.name:(x.nm||''),x.o?x.o.cat:''])])],
+  ['Proposal vouchers',A([['Voucher code','Status','Product line','Product','Life stage','Bag (kg)','Amount','Created','Used on','NC'],...CR.map(x=>[x.code,x.st,x.pl,x.pr,rLS(x.pl,x.pr||''),x.bg,x.amt,x.cr,x.ua||'',x.nc])])]],'products-report-'+new Date().toISOString().slice(0,10)+'.xlsx')}
+const SETP={s:v=>PF.s=v,l:v=>PF.l=v,p:v=>PF.p=v,n:v=>PF.n=v,o:v=>PF.o=v,g:v=>PF.g=v};
 $('#pf').onchange=e=>{const f=SETP[e.target.dataset.k];if(f){f(e.target.value);slow(renderP,'Updating products\u2026')}};
-$('#pf').onclick=e=>{if(e.target.id=='pclr'){PF={s:'All',l:'All',p:'All',n:'All',o:'All'};slow(renderP,'Updating products\u2026')}else if(e.target.id=='xlp')exportP()};
+$('#pf').onclick=e=>{if(e.target.id=='pclr'){PF={s:'All',l:'All',p:'All',n:'All',o:'All',g:'All'};slow(renderP,'Updating products\u2026')}else if(e.target.id=='xlp')exportP()};
 const slim=rows=>rows.map(r=>{const o={};for(const k in r){const v=r[k];if(v!==''&&v!=null)o[k]=v}return o});
 const deriveKey=async(pw,salt,use)=>{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,use)};
 async function encBundle(obj,pw){const raw0=new TextEncoder().encode(JSON.stringify(obj)),zip=!!window.CompressionStream;
@@ -885,8 +890,8 @@ function renderR(){if(!D.outlets.length)return;$('#rtest').checked=!F.test;const
   ['Outlets',['Outlet','Type','City','State','HQ','RBM/ABM','Mapped by','Coupons validated here','Prescription','Proposal','Unique customers','Amount (\u20b9)'],O.map(o=>{const x=oc[o.id]||{n:0,pr:0,pp:0,amt:0,uc:0};return[o.name,o.cat,o.city,o.state,o.hq,o.rbm,o.hs,x.n,x.pr,x.pp,x.uc,x.amt]}).sort((a,b)=>b[7]-a[7])],
   ['Customers',['Customer','Phone','Email','Counted on','Credited to','Counted as','Validated at','RBM/ABM','HQ','State'],EV.filter(isU).sort((a,b)=>a.d<b.d?1:-1).map(e=>{const a=ea(e);return[e.nm,e.ph,e.em||'',e.d,e.nc||(e.o?e.o.name:e.src),utag(e.u),(evO(e)||{}).name||'',a.r,a.h,a.s]})],
   ['Products',['RBM/ABM','HQ','Product line','Product','Bags purchased','Kg','Discount (\u20b9)'],Object.values(pm).sort((a,b)=>b[4]-a[4])]];
- rX={S,bad:all.filter(o=>o.rbm=='Unmapped'||o.cf).map(o=>[o.id,o.name,o.cat,o.city,o.state,o.rbm,o.hq,o.cf?'Sheet HQ differs from the usual HQ for this city':'Not mapped'])};rDet();rRev()}
-function rRev(){const hs=Object.keys(rL.ho).sort(),q=($('#rvq').value||'').toLowerCase(),A=D.outlets.filter(o=>!o.test),L=A.filter(o=>(o.hs=='Unmapped'||o.hs=='Manual'||o.cf)&&(!q||(o.name+' '+o.city+' '+o.id).toLowerCase().includes(q))).sort((a,b)=>(b.hs=='Unmapped')-(a.hs=='Unmapped')||a.state.localeCompare(b.state)||a.city.localeCompare(b.city));
+ rX={PD:PD.map(x=>({pl:x.pl||'',pr:x.pr||'',kg:+x.bg||0,r:pa(x).r})),S,bad:all.filter(o=>o.rbm=='Unmapped'||o.cf).map(o=>[o.id,o.name,o.cat,o.city,o.state,o.rbm,o.hq,o.cf?'Sheet HQ differs from the usual HQ for this city':'Not mapped'])};rDet();rRev();rLB()}
+function rRev(){if(TEAM)return;const hs=Object.keys(rL.ho).sort(),q=($('#rvq').value||'').toLowerCase(),A=D.outlets.filter(o=>!o.test),L=A.filter(o=>(o.hs=='Unmapped'||o.hs=='Manual'||o.cf)&&(!q||(o.name+' '+o.city+' '+o.id).toLowerCase().includes(q))).sort((a,b)=>(b.hs=='Unmapped')-(a.hs=='Unmapped')||a.state.localeCompare(b.state)||a.city.localeCompare(b.city));
  $('#rrn').textContent=nf(A.filter(o=>o.hs=='Unmapped').length)+' unmapped, '+nf(A.filter(o=>o.hs=='Manual').length)+' set by hand'+(L.length>300?', showing 300 of '+nf(L.length):'');
  $('#rrt').innerHTML=`<thead><tr><th>Outlet ID</th><th>Outlet</th><th>Type</th><th>City</th><th>State</th><th>Now</th><th>Set HQ</th></tr></thead><tbody>${L.slice(0,300).map(o=>`<tr><td>${xs(o.id)}</td><td>${xs(o.name)}</td><td>${o.cat}</td><td>${xs(o.city)}</td><td>${xs(o.state)}</td><td>${xs(o.rbm+' / '+o.hq+(o.cf?' (check)':''))}</td><td><select data-ro="${xs(o.id)}" aria-label="HQ for ${xs(o.name)}"><option value="">${o.hs=='Manual'?'Auto (remove manual)':'Choose HQ\u2026'}</option>${hs.map(h=>`<option${o.hs=='Manual'&&o.hq==h?' selected':''}>${xs(h)}</option>`).join('')}</select></td></tr>`).join('')}</tbody>`}
 async function rSave(rows){if(TEAM){$('#rrmsg').textContent='This is the view-only team copy. Make manual HQ changes in the owner copy, then export the team data.';return}
@@ -902,6 +907,17 @@ function exportR(){if(!rX)return;const A=XLSX.utils.aoa_to_sheet;
  xdl([['Filters',fl([['Dates',$('#d-n').textContent],['RBM/ABM',sLbl(rF.r)],['HQ',sLbl(rF.h)],['State',sLbl(rF.s)],['Outlet type',sLbl(rF.t)],['Group by',$('#rg').selectedOptions[0].text],['Test accounts',F.test?'Included':'Excluded']])],['RBM summary',ts($('#rt'))],...rX.S.map(([n,H,R])=>[n,A([H,...R].map(r=>r.map(rSan)))]),['Unmapped and misplaced',A([['Outlet ID','Outlet','Type','City','State','RBM/ABM','HQ','Issue'],...rX.bad])]],'rbm-report-'+new Date().toISOString().slice(0,10)+'.xlsx')}
 $('#rg').onchange=e=>{rG=e.target.value;slow(renderR,'Updating RBM\u2026')};$('#rsel').onchange=e=>{rS=e.target.value;rN=100;rDet()};$('#rq').oninput=e=>{rQ=e.target.value.toLowerCase();rN=100;rDet()};$('#rmore').onclick=()=>{rN+=200;rDet()};
 $('#rf2').onclick=e=>{if(e.target.id=='rclr'){rF={r:'All',h:'All',s:'All',t:'All'};slow(renderR,'Updating RBM\u2026')}else if(e.target.id=='xlr')exportR()};
+if(TEAM)$('#rfix').style.display='none';
+const rLS=(l,p)=>/vet life/i.test(l)?(/growth/i.test(p)?'Puppy':'All life stages'):/kitten/i.test(p)?'Kitten':/puppy|starter/i.test(p)?'Puppy':'Adult';let rLn=24;
+function rLB(){if(!rX||!rX.PD)return;const dim=$('#rdim').value,kg=$('#rmet').value=='k',nm=x=>x.pr.replace(/\s*\((Canine|Feline) formula\)/i,''),key={l:x=>x.pl,p:x=>x.pl+' \u2013 '+nm(x),s:x=>rLS(x.pl,x.pr)}[dim],G={},T={},ME=['\u{1F451}','\u{1F948}','\u{1F949}'],f=n=>nf(Math.round(n));
+ rX.PD.forEach(x=>{if(x.r=='Unmapped')return;const a=kg?x.kg:1,h=key(x),m=G[h]??={};m[x.r]=(m[x.r]||0)+a;T[x.r]=(T[x.r]||0)+a});
+ const top=Object.entries(T).sort((a,b)=>b[1]-a[1]).slice(0,3),u=kg?'kg':'bags';
+ $('#rpod').innerHTML=top.length?[1,0,2].filter(i=>top[i]).map(i=>`<div class="pd${i?'':' g'}"><div class="e">${ME[i]}</div><b>${xs(top[i][0])}</b>${f(top[i][1])} ${u}</div>`).join(''):'<span class="st">No sales in this view.</span>';
+ const L=Object.entries(G).map(([h,m])=>[h,Object.entries(m).sort((a,b)=>b[1]-a[1]),Object.values(m).reduce((s,x)=>s+x,0)]).sort((a,b)=>b[2]-a[2]),cw={};L.forEach(r=>{const w=r[1][0][0];cw[w]=(cw[w]||0)+1});
+ $('#rcr').textContent=L.length?'\u{1F451} won: '+Object.entries(cw).sort((a,b)=>b[1]-a[1]).map(([r,n])=>r+' '+n).join(' \u00b7 '):'';
+ $('#rlb').innerHTML=L.slice(0,rLn).map(([h,e,t])=>`<div class="tl"><div class="tt">${xs(h)} <span class="st">${f(t)} ${u}</span></div>${e.slice(0,3).map((x,i)=>`<div class="${i?'o':'w'}"><span>${ME[i]} ${xs(x[0])}</span><span>${f(x[1])}${i?'':' ('+Math.round(x[1]/t*100)+'%)'}</span></div>`).join('')}</div>`).join('');
+ $('#rlm').hidden=L.length<=rLn}
+$('#rdim').onchange=$('#rmet').onchange=()=>{rLn=24;rLB()};$('#rlm').onclick=()=>{rLn+=24;rLB()};
 const XB='#xlo,#xlc,#xlp,#xlr,#xln,#bkxl';
 function xbOff(){window._xb=0;done();document.querySelectorAll(XB).forEach(b=>b.disabled=false)}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest(XB);if(!b||b._go)return;e.stopImmediatePropagation();e.preventDefault();if(window._xb)return;window._xb=1;window._xdl=0;
