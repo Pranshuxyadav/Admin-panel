@@ -331,13 +331,14 @@ footer.foot [hidden]{display:none}
  </div></div>
 <div id="rv" hidden>
  <div class="bar" id="rf2"></div>
- <div class="bar"><label class="st">Group by <select id="rg"><option value="rh">RBM/ABM and HQ</option><option value="r">RBM/ABM only</option><option value="s">State</option></select></label></div>
+ <div class="bar"><label class="st">Group by <select id="rg"><option value="rh">RBM/ABM and HQ</option><option value="r">RBM/ABM only</option><option value="s">State</option></select></label><label class="st"><input type="checkbox" id="rtest" checked> Exclude test accounts</label></div>
  <p class="st" id="rnote"></p><div class="kpis" id="rk"></div>
  <div class="grid">
   <div class="card"><h2>Coupons validated</h2><div class="ch"><canvas id="r1"></canvas></div></div>
   <div class="card"><h2>Unique customers</h2><div class="ch"><canvas id="r2"></canvas></div></div>
   <div class="card w"><h2>Outlets, coupons, customers and products</h2><div class="tw"><table id="rt"></table></div></div>
-  <div class="card w"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Detail</h2><select id="rsel" aria-label="Detail view"><option value="c">Coupons: created by, used at, customer, product</option><option value="o">Outlets</option><option value="u">Customers</option><option value="p">Products</option></select><input id="rq" placeholder="Search this table" aria-label="Search this table"><span class="st" id="rcnt"></span></div><div class="tw"><table id="rd"></table></div><p><button id="rmore">Show more</button></p></div>
+  <div class="card w"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Fix HQ by hand</h2><span class="st" id="rrn"></span><label class="st"><input type="checkbox" id="rcity" checked> Apply to the whole city</label><input id="rvq" placeholder="Search outlet or city" aria-label="Search outlets to fix"><button id="rclrm">Clear all manual HQs</button><span class="st" id="rrmsg" role="status"></span></div><p class="st">Pick an HQ for an outlet; its RBM/ABM follows from the HQ sheet. With the box ticked, other outlets in the same city are placed the same way. Choices are saved in this browser and go into the backup and the team export. Outlets that look misplaced are listed too.</p><div class="tw"><table id="rrt"></table></div></div>
+<div class="card w"><div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Detail</h2><select id="rsel" aria-label="Detail view"><option value="c">Coupons: created by, used at, customer, product</option><option value="o">Outlets</option><option value="u">Customers</option><option value="p">Products</option></select><input id="rq" placeholder="Search this table" aria-label="Search this table"><span class="st" id="rcnt"></span></div><div class="tw"><table id="rd"></table></div><p><button id="rmore">Show more</button></p></div>
  </div></div>
 <div id="empty">Nothing loaded yet.</div>
 
@@ -356,7 +357,7 @@ footer.foot [hidden]{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-const TEAM=true;
+const TEAM=false;
 const $=s=>document.querySelector(s),g=(r,k)=>String(r[k]??'').trim(),nf=n=>Math.round(n).toLocaleString('en-IN');
 const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));
 function busy(t){const s=$('#status');s.className='';s.innerHTML='<i class="spin" aria-hidden="true"></i><span></span>';s.lastChild.textContent=t;s.hidden=false;const m=$('#empty');if(!m.hidden)m.textContent=t}
@@ -601,14 +602,14 @@ function renderC(){
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(t&&t!=TAB)slow(()=>showTab(t),'Loading '+({o:'Outlets',c:'Customers',p:'Products',r:'RBM'}[t])+' data\u2026')};
 $('#c-src').onclick=e=>{if(e.target.dataset.s){CS=e.target.dataset.s;slow(renderC,'Updating customers\u2026')}};
 $('#cq').oninput=e=>{CQ=e.target.value.toLowerCase();renderC()};
-const KN={outlets:'Outlets',users:'Users',vouchers:'Vouchers',rx:'Recommendations',np:'Plans',pv:'Proposal vouchers',rv:'Prescription vouchers',cust:'Customers',hq:'RBM/HQ map'},M={};
+const KN={outlets:'Outlets',users:'Users',vouchers:'Vouchers',rx:'Recommendations',np:'Plans',pv:'Proposal vouchers',rv:'Prescription vouchers',cust:'Customers',hq:'RBM/HQ map',ov:'Manual HQ'},M={};
 const DB=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('outlet-dash',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
 const dbp=async(mode,fn)=>{const d=await DB();return new Promise((res,rej)=>{const t=d.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
-const kindOf=h=>'identificativo' in h?'outlets':'rbm/ abm' in h||'rbm/abm' in h?'hq':'idoperator' in h?'users':'codice' in h?'vouchers':'activation code' in h?'rv':'code' in h&&'proposal' in h?'pv':'sender account' in h?'rx':'proposal account' in h?'np':'registration date' in h?'cust':null;
+const kindOf=h=>'identificativo' in h?'outlets':'outlet id' in h&&'hq' in h?'ov':'rbm/ abm' in h||'rbm/abm' in h?'hq':'idoperator' in h?'users':'codice' in h?'vouchers':'activation code' in h?'rv':'code' in h&&'proposal' in h?'pv':'sender account' in h?'rx':'proposal account' in h?'np':'registration date' in h?'cust':null;
 function put(kind,rows,name){const old=raw[kind];let msg;
  if($('#mode').value=='add'&&old&&old.length){const r=mergeRows(kind,old,rows);raw[kind]=r.rows;msg=`${KN[kind]}: ${nf(r.nw)} new, ${nf(r.up)} updated, ${nf(r.rows.length)} in total`}else{raw[kind]=rows;msg=`${KN[kind]}: ${nf(rows.length)} rows`}
  LM.push(msg);M[kind]={name,t:Date.now()};dbp('readwrite',s=>s.put({name,rows:raw[kind],t:Date.now()},kind)).catch(()=>{})}
-const fstat=()=>{$('#fs').innerHTML=Object.keys(KN).map(a=>raw[a]?`<b>${KN[a]} ✓ ${nf(raw[a].length)}</b>`:(a=='hq'?'RBM/HQ map built in':`${KN[a]} missing`)).join(' · ')};
+const fstat=()=>{$('#fs').innerHTML=Object.keys(KN).map(a=>raw[a]?`<b>${KN[a]} ✓ ${nf(raw[a].length)}</b>`:(a=='hq'?'RBM/HQ map built in':a=='ov'?'Manual HQ none yet':`${KN[a]} missing`)).join(' · ')};
 function savedUI(){const ks=Object.keys(M);$('#sv').innerHTML=ks.length?'Saved in this browser: '+ks.map(k=>`${KN[k]} (${nf((raw[k]||[]).length)}) <button data-del="${k}" aria-label="Delete saved ${KN[k]} file" title="Delete saved file">✕</button>`).join(' ')+' <button data-del="all">Delete all</button>':''}
 $('#sv').onclick=async e=>{const k=e.target.dataset.del;if(!k)return;for(const x of k=='all'?Object.keys(M):[k]){delete raw[x];delete M[x];try{await dbp('readwrite',s=>s.delete(x))}catch(_){}}
  if(raw.outlets)build();else{D={outlets:[],vouchers:[],byId:new Map()};C={ev:[]};$('#app').hidden=true;$('#cv').hidden=true;$('#rv').hidden=true;$('#tabs').innerHTML='';$('#empty').hidden=false}
@@ -661,9 +662,9 @@ function vcol(e){const a=vact(e);if(!a.length)return e.code?[e.code,'\u20b9'+nf(
  const u=a.filter(v=>v.st=='used'),ia=a.reduce((s,v)=>s+(v.amt!=null?v.amt:(v.hi||0)),0);
  return[a.length+' vouchers ('+u.length+' used)','\u20b9'+nf(u.reduce((s,v)=>s+(v.amt||0),0))+' used of \u20b9'+nf(ia)]}
 const fl=a=>XLSX.utils.aoa_to_sheet([['Report created',new Date().toISOString().slice(0,16).replace('T',' ')],...a]),ts=t=>XLSX.utils.table_to_sheet(t);
-async function xdl(S,name){const m=$('#xmsg');m.textContent='';try{const dl=window.claude&&await claude.use('downloads');
+async function xdl(S,name){window._xdl=1;const m=$('#xmsg');m.textContent='';try{const dl=window.claude&&await claude.use('downloads');
  const wb=XLSX.utils.book_new();S.forEach(([n,s])=>XLSX.utils.book_append_sheet(wb,s,n.slice(0,31)));
- const data=XLSX.write(wb,{type:'array',bookType:'xlsx',compression:true});if(dl)await dl.save({filename:name,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}m.textContent='Saved '+name}catch(e){m.textContent=e&&e.code=='declined'?'Download cancelled.':'Could not create the Excel file ('+((e&&e.code)||(e&&e.message)||'error')+').'}}
+ const data=XLSX.write(wb,{type:'array',bookType:'xlsx',compression:true});if(dl)await dl.save({filename:name,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}m.textContent='Saved '+name}catch(e){m.textContent=e&&e.code=='declined'?'Download cancelled.':'Could not create the Excel file ('+((e&&e.code)||(e&&e.message)||'error')+').'}finally{xbOff()}}
 function exportC(){if(!XC)return;const{PL2,cr,E}=XC,A=XLSX.utils.aoa_to_sheet;
  const S=[['Filters',fl([['Dates',$('#d-n').textContent],['Source',sLbl(CS)],['NC',sLbl(CN)],['Outlet',CO=='All'?'All':CO.map(i=>(D.byId.get(i)||{}).name).join(', ')],['State',sLbl(CT)],['City',sLbl(CY)],['Counted as',sLbl(CU)],['Customer type',sLbl(F.cty||'All')]])],
   ['Customers',A([['Customer','Phone','First seen','Credited to','Type','Counted as','Validated purchases'],...PL2.map(x=>[x.nm,x.ph,x.d,cr(x.p),x.u.has('New')&&x.u.size==1?'New':'Returning',[...x.u].map(utag).join(', '),x.n])])],
@@ -693,7 +694,7 @@ function exportB(){if(!BK||!BK.length){$('#bkmsg').textContent='Paste some numbe
 $('#bkgo').onclick=bulkRun;$('#bkxl').onclick=()=>{bulkRun();exportB()};$('#bkclr').onclick=()=>{$('#bk').value='';BK=null;renderBulk()};
 $('#bkt').onclick=e=>{const c=e.target.closest('td[data-p]');if(!c)return;CP=c.dataset.p;showPerson();$('#cdet').scrollIntoView({behavior:'smooth',block:'nearest'})};
 let LM=[];
-const KEY={outlets:r=>g(r,'identificativo'),users:r=>g(r,'idoperator'),vouchers:r=>g(r,'codice'),rx:r=>g(r,'id'),np:r=>g(r,'id'),pv:r=>g(r,'code'),rv:r=>g(r,'code'),cust:r=>g(r,'email')+'|'+g(r,'phone number'),hq:r=>g(r,'used in')};
+const KEY={outlets:r=>g(r,'identificativo'),users:r=>g(r,'idoperator'),vouchers:r=>g(r,'codice'),rx:r=>g(r,'id'),np:r=>g(r,'id'),pv:r=>g(r,'code'),rv:r=>g(r,'code'),cust:r=>g(r,'email')+'|'+g(r,'phone number'),hq:r=>g(r,'used in'),ov:r=>g(r,'level')+'|'+g(r,'outlet id')+'|'+g(r,'state')+'|'+g(r,'city')};
 function mergeRows(kind,old,inc){const kf=KEY[kind],m=new Map();let nw=0,up=0;old.forEach(r=>m.set(kf(r)||JSON.stringify(r),r));inc.forEach(r=>{const k=kf(r)||JSON.stringify(r);m.has(k)?up++:nw++;m.set(k,r)});return{rows:[...m.values()],nw,up}}
 async function saveBlob(name,data,type){const dl=window.claude&&await claude.use('downloads');if(dl)await dl.save({filename:name,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}}
 $('#bkup').onclick=async()=>{const m=$('#xmsg');if(!Object.keys(raw).length){m.textContent='Nothing to back up yet.';return}try{const o={v:1,saved:new Date().toISOString(),files:{}};for(const k of Object.keys(raw))o.files[k]={name:(M[k]||{}).name||k,rows:raw[k]};
@@ -765,7 +766,7 @@ if(TEAM){document.body.classList.add('team');document.title='Team dashboard';$('
    $('#tinfo').textContent='View only. Data updated '+new Date(o.exported).toLocaleString();$('#lock').hidden=true;$('#lpw').value='';await safeBuild('Building dashboard…')}
   catch(e){m.textContent=e&&e.message=='nocrypto'?'This browser cannot open the data. Use Chrome, Edge, Safari or Firefox.':'Wrong password, or the data file is damaged.'}b.disabled=false};
  $('#lgo').onclick=unlock;$('#lpw').onkeydown=e=>{if(e.key=='Enter')unlock()};setTimeout(()=>$('#lpw').focus(),50)}
-const KEEP=new Set(['used in','hq','rbm/ abm','rbm/abm','added by','amount','bag','bag purchased','category','city','code','codice','company','contact','customer','customer email','customer phone','date','displayed name','email','id','identificativo','idoperator','internal customer id','lastname','latitude','longitude','managed by','name','phone number','privacy acceptance date','producr line purchased','product','product line','product purchased','promo','proposal','proposal account','proposal name','proposal status','proposers','recognized discount','sender account','species purchased','state','state/province','status','store voucher','type','used at','used in contact','used in id','used in internal customer id','used on','used on internal customer id','uset at']);
+const KEEP=new Set(['outlet id','level','used in','hq','rbm/ abm','rbm/abm','added by','amount','bag','bag purchased','category','city','code','codice','company','contact','customer','customer email','customer phone','date','displayed name','email','id','identificativo','idoperator','internal customer id','lastname','latitude','longitude','managed by','name','phone number','privacy acceptance date','producr line purchased','product','product line','product purchased','promo','proposal','proposal account','proposal name','proposal status','proposers','recognized discount','sender account','species purchased','state','state/province','status','store voucher','type','used at','used in contact','used in id','used in internal customer id','used on','used on internal customer id','uset at']);
 function prune(kind,rows){const out=[];let drop=0;for(const r of rows){if((kind=='np'&&g(r,'status').toLowerCase()=='deleted')||(kind=='rx'&&g(r,'proposal status').toLowerCase()=='annullato')){drop++;continue}const o={};for(const k in r){const v=r[k];if(v===''||v==null)continue;if(KEEP.has(k)||/^discount\d+$/.test(k))o[k]=v}out.push(o)}return{rows:out,drop}}
 const gz=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),gunz=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 const hex=u=>[...u].map(x=>x.toString(16).padStart(2,'0')).join(''),KC={},keyFor=async(pw,salt,use)=>KC[hex(salt)+use[0]+'|'+pw]??=await deriveKey(pw,salt,use);
@@ -820,12 +821,13 @@ const rnk=s=>String(s||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/
 const rOwn=s=>/kaushik|kaustav/i.test(s)?'Kaushik Chaudhury/Kaustav Roy':String(s||'').split('/').map(x=>x.trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())).join('/');
 let rL={cy:{},st:{},hc:{},hs:{},ho:{}},rF={r:'All',h:'All',s:'All',t:'All'},rG='rh',rS='c',rQ='',rN=100,rX=null;
 const rTop=(m,min)=>{const e=Object.entries(m||{}).sort((a,b)=>b[1]-a[1]),t=e.reduce((s,x)=>s+x[1],0);return e.length&&e[0][1]/t>=min?[e[0][0],e[0][1],t]:null};
-function rRule(state,city){const c=rhk(CA[k(city)]||city);let h=rTop(rL.cy[state+'|'+c],.6);h=h?h[0]:rL.hc[c];
+const rCt=c=>{let b='';for(const q in rL.hc)if(q.length>=4&&q.length>b.length&&c.includes(q))b=q;return b?rL.hc[b]:null};
+function rRule(state,city){const c=rhk(CA[k(city)]||city);let h=rTop(rL.cy[state+'|'+c],.6);h=h?h[0]:rL.hc[c]||rCt(c);
  if(h)return{hq:h,rbm:rL.ho[h]||'Unmapped',s:'City'};
  const t=rL.st[state],w=t&&rTop(t.o,.85);
  if(w&&w[2]>=2){const hh=rTop(t.h[w[0]],.6);return{hq:hh?hh[0]:'Other HQ',rbm:w[0],s:'State'}}
  const hq=rL.hs[rhk(state)];return hq?{hq,rbm:rL.ho[hq]||'Unmapped',s:'State'}:null}
-async function xrows(f){const wb=XLSX.read(await f.arrayBuffer()),a=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}),i=Math.max(0,a.findIndex(r=>r.some(c=>/^used in$/i.test(String(c).trim())))),h=a[i].map(c=>String(c).trim().toLowerCase());
+async function xrows(f){const wb=XLSX.read(await f.arrayBuffer()),sj=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:''}),nm0=wb.SheetNames.find(n=>{const a=sj(n);return a.some(r=>r.some(c=>/^used in$/i.test(String(c).trim())))||(a[0]||[]).map(c=>String(c).trim().toLowerCase()).includes('outlet id')})||wb.SheetNames[0],a=sj(nm0),i=Math.max(0,a.findIndex(r=>r.some(c=>/^used in$/i.test(String(c).trim())))),h=a[i].map(c=>String(c).trim().toLowerCase());
  return a.slice(i+1).filter(r=>r.some(c=>c!=='')).map(r=>Object.fromEntries(h.map((x,j)=>[x,r[j]])))}
 function mapRBM(){const src=raw.hq&&raw.hq.length?raw.hq.map(r=>[g(r,'used in'),g(r,'hq'),g(r,'rbm/ abm')||g(r,'rbm/abm')]):RB0.n.map(([n,i])=>[n,RB0.h[i][0],RB0.h[i][1]]);
  const ho={},hc={},hs={},tr={};
@@ -835,21 +837,24 @@ function mapRBM(){const src=raw.hq&&raw.hq.length?raw.hq.map(r=>[g(r,'used in'),
  rL={cy:{},st:{},hc,hs,ho};let nS=0;const dir=[];
  Object.entries(tr).forEach(([key,t])=>{const c=t&&nm.get(key);if(!c||c.some(o=>o.state!=c[0].state||o.ck!=c[0].ck))return;nS++;dir.push([c,t]);const o=c[0];if(o.state=='Unknown'||!t.hq)return;
   const a=rL.cy[o.state+'|'+rhk(o.city)]??={};a[t.hq]=(a[t.hq]||0)+1;const s=rL.st[o.state]??={o:{},h:{}};s.o[t.own]=(s.o[t.own]||0)+1;const hh=s.h[t.own]??={};hh[t.hq]=(hh[t.hq]||0)+1});
+ const hq2=x=>rL.hs[rhk(x)]||null,ovr=(raw.ov||[]).map(r=>({id:g(r,'outlet id'),hq:hq2(g(r,'hq')),lv:g(r,'level'),st:g(r,'state'),ct:g(r,'city')})).filter(x=>x.hq&&(x.id||x.lv=='city'));
+ ovr.filter(x=>x.lv=='city').forEach(x=>{const a=rL.cy[x.st+'|'+rhk(x.ct)]??={};a[x.hq]=(a[x.hq]||0)+1e4});
  D.outlets.forEach(o=>{const r=rRule(o.state,o.city);o.rl=r;o.cf=false;if(r){o.hq=r.hq;o.rbm=r.rbm;o.hs=r.s}else{o.hq=o.rbm='Unmapped';o.hs='Unmapped'}});
  dir.forEach(([c,t])=>c.forEach(o=>{const r=o.rl;o.cf=!!(t.hq&&r&&r.s=='City'&&r.hq!=t.hq);o.hq=t.hq||(r&&r.rbm==t.own?r.hq:'(HQ not set)');o.rbm=t.own;o.hs='Sheet'}));
- const n={Sheet:0,City:0,State:0,Unmapped:0};D.outlets.forEach(o=>n[o.hs]++);
- DQ.push(`RBM/HQ: ${nf(nS)} names in the HQ sheet matched ${nf(n.Sheet)} outlets; ${nf(n.City)} more outlets were placed by city and ${nf(n.State)} by state, learned from the sheet; ${nf(n.Unmapped)} could not be mapped; ${nf(D.outlets.filter(o=>o.cf).length)} sheet outlets are in a city the sheet usually puts in another HQ`)}
+ ovr.filter(x=>x.lv!='city').forEach(x=>{const o=D.byId.get(x.id);if(o){o.hq=x.hq;o.rbm=rL.ho[x.hq];o.hs='Manual';o.cf=false}});
+ const n={Sheet:0,Manual:0,City:0,State:0,Unmapped:0};D.outlets.forEach(o=>n[o.hs]++);
+ DQ.push(`RBM/HQ: ${nf(nS)} names in the HQ sheet matched ${nf(n.Sheet)} outlets; ${nf(n.City)} more outlets were placed by city and ${nf(n.State)} by state, learned from the sheet; ${nf(n.Manual)} set by hand; ${nf(n.Unmapped)} could not be mapped; ${nf(D.outlets.filter(o=>o.cf).length)} sheet outlets are in a city the sheet usually puts in another HQ`)}
 const rAt=o=>o?{r:o.rbm,h:o.hq,s:o.state,t:o.cat}:{r:'Unmapped',h:'Unmapped',s:'Unknown',t:'-'},rOk=a=>inS(rF.r,a.r)&&inS(rF.h,a.h)&&inS(rF.s,a.s)&&inS(rF.t,a.t);
 const rSan=v=>v==null?'':typeof v=='number'||typeof v=='boolean'?v:String(v).slice(0,32000),rSk=()=>{const s=stk(1);s.scales.y.ticks={autoSkip:false};return s};
 const rTbl=(el,H,R,nt)=>{$(el).innerHTML=`<thead><tr>${H.map((h,i)=>`<th${i>=nt?' class="r"':''}>${xs(h)}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr>${r.map((c,i)=>`<td${i>=nt?' class="r"':''}>${typeof c=='number'?nf(c):xs(c)}</td>`).join('')}</tr>`).join('')}</tbody>`};
-function renderR(){if(!D.outlets.length)return;const VF=new Map((D.allV||[]).map(v=>[v.code,v]));
+function renderR(){if(!D.outlets.length)return;$('#rtest').checked=!F.test;const VF=new Map((D.allV||[]).map(v=>[v.code,v]));
  const evO=e=>e.o||((e.vs||[]).find(x=>x.st=='used'&&x.o)||{}).o||(e.code&&VF.get(e.code)&&D.byId.get(VF.get(e.code).oid))||null,
   geo=(st,ct)=>{const r=rRule(st,ct);return r?{r:r.rbm,h:r.hq,s:st,t:'-'}:rAt(null)},ea=e=>{const o=e.nc?evO(e):e.o;return o?rAt(o):geo(e.st,e.ct)};
- const all=D.outlets.filter(o=>!o.test),U=f=>[...new Set(all.map(f))].sort();
+ const all=D.outlets.filter(o=>F.test||!o.test),U=f=>[...new Set(all.map(f))].sort();
  $('#rf2').innerHTML=[['r','RBM/ABM',U(o=>o.rbm)],['h','HQ',U(o=>o.hq)],['s','State',U(o=>o.state)],['t','Outlet type',['GC','Store','Vet','Breeder','Groomer']]].map(([x,l,a])=>msBtn('r:'+x,l,a,rF[x],v=>{rF[x]=v;rN=100;slow(renderR,'Updating RBM\u2026')})).join('')+'<button id="rclr">Clear filters</button><button class="pri" id="xlr">Download Excel</button>';
  const crO=new Map();C.ev.forEach(e=>{if(e.o&&!e.nc){(e.vs||[]).forEach(v=>crO.set(v.code,e.o));if(e.code)crO.set(e.code,e.o)}});
  const va=v=>rAt(v.t=='Proposal'?D.byId.get(v.oid):crO.get(v.code)||D.byId.get(v.oid)),pa=x=>rAt(x.src=='Proposal'?x.o:crO.get(x.code)||x.o);
- const O=all.filter(o=>rOk(rAt(o))),VR=D.vouchers.filter(v=>inP(v.d)&&rOk(va(v))),EV=C.ev.filter(e=>e.u!='Pending'&&inP(e.d)&&rOk(ea(e))),PD=(C.pd||[]).filter(x=>x.st=='used'&&inP((x.ua||'').slice(0,10))&&rOk(pa(x)));
+ const O=all.filter(o=>rOk(rAt(o))),VR=D.vouchers.filter(v=>inP(v.d)&&(F.test||!(D.byId.get(v.oid)||{}).test)&&rOk(va(v))),EV=C.ev.filter(e=>e.u!='Pending'&&inP(e.d)&&(F.test||!(e.o&&e.o.test))&&rOk(ea(e))),PD=(C.pd||[]).filter(x=>x.st=='used'&&inP((x.ua||'').slice(0,10))&&rOk(pa(x)));
  const GK={rh:[a=>[a.r,a.h],'RBM/ABM','HQ'],r:[a=>[a.r,'All HQs'],'RBM/ABM','HQs'],s:[a=>[a.s,a.r],'State','RBM/ABM']}[rG],GR={},F0=['o','pr','pp','di','amt','nw','rc','fu','b','kg'],mkR=(x,y)=>({x,y,t:{},act:new Set(),...Object.fromEntries(F0.map(f=>[f,0]))});
  const gi=a=>{const[x,y]=GK[0](a);return GR[x+'\u0001'+y]??=mkR(x,y)};
  O.forEach(o=>{const q=gi(rAt(o));q.o++;q.t[o.cat]=(q.t[o.cat]||0)+1});
@@ -872,7 +877,7 @@ function renderR(){if(!D.outlets.length)return;const VF=new Map((D.allV||[]).map
   if(e.vs)e.vs.forEach(v=>{if(v.st=='deleted')return;const u=v.st=='used',o=u?(v.o||(VF.get(v.code)&&D.byId.get(VF.get(v.code).oid))):null;
    pt(v.code,{...b,ua:o?o.name:u?v.nm:'',uat:o?o.cat:'',o:o||e.o,pr:[v.pl,v.pr].filter(Boolean).join(' - '),st:u?'Used':v.st=='expired'?'Expired':'Not used',ty:e.kind=='Nutrition plan'?'Proposal':'Prescription',amt:v.amt!=null?v.amt:'',d:u?(v.ua||'').slice(0,10):'',cr:v.cr})});
   else if(e.code)pt(e.code,b)});
- const CP=[...M.values()].filter(c=>inP(c.d||(c.cr||'').slice(0,10))).map(c=>{c.a=c.st!='Used'?{r:'Not validated',h:'-',s:c.ev?c.ev.st:'Unknown',t:'-'}:c.cbt=='NC'?(c.o?rAt(c.o):c.ev?geo(c.ev.st,c.ev.ct):rAt(null)):c.ev&&c.ev.o?rAt(c.ev.o):c.o?rAt(c.o):c.ev?geo(c.ev.st,c.ev.ct):rAt(null);return c}).filter(c=>rOk(c.a));
+ const CP=[...M.values()].filter(c=>inP(c.d||(c.cr||'').slice(0,10))).map(c=>{c.a=c.st!='Used'?{r:'Not validated',h:'-',s:c.ev?c.ev.st:'Unknown',t:'-'}:c.cbt=='NC'?(c.o?rAt(c.o):c.ev?geo(c.ev.st,c.ev.ct):rAt(null)):c.ev&&c.ev.o?rAt(c.ev.o):c.o?rAt(c.o):c.ev?geo(c.ev.st,c.ev.ct):rAt(null);return c}).filter(c=>rOk(c.a)&&(F.test||!(c.o&&c.o.test)));
  const oc={};VR.forEach(v=>{const x=oc[v.oid]??={n:0,pr:0,pp:0,amt:0,uc:0};x.n++;x.amt+=v.amt;if(v.t=='Prescription')x.pr++;if(v.t=='Proposal')x.pp++});
  EV.filter(isU).forEach(e=>{const o=e.nc?null:e.o;if(o)(oc[o.id]??={n:0,pr:0,pp:0,amt:0,uc:0}).uc++});
  const pm={};PD.forEach(x=>{const a=pa(x),q=pm[a.r+'|'+a.h+'|'+x.pl+'|'+x.pr]??=[a.r,a.h,x.pl,x.pr,0,0,0];q[4]++;q[5]+=x.bg;q[6]+=x.amt||0});
@@ -880,13 +885,29 @@ function renderR(){if(!D.outlets.length)return;const VF=new Map((D.allV||[]).map
   ['Outlets',['Outlet','Type','City','State','HQ','RBM/ABM','Mapped by','Coupons validated here','Prescription','Proposal','Unique customers','Amount (\u20b9)'],O.map(o=>{const x=oc[o.id]||{n:0,pr:0,pp:0,amt:0,uc:0};return[o.name,o.cat,o.city,o.state,o.hq,o.rbm,o.hs,x.n,x.pr,x.pp,x.uc,x.amt]}).sort((a,b)=>b[7]-a[7])],
   ['Customers',['Customer','Phone','Email','Counted on','Credited to','Counted as','Validated at','RBM/ABM','HQ','State'],EV.filter(isU).sort((a,b)=>a.d<b.d?1:-1).map(e=>{const a=ea(e);return[e.nm,e.ph,e.em||'',e.d,e.nc||(e.o?e.o.name:e.src),utag(e.u),(evO(e)||{}).name||'',a.r,a.h,a.s]})],
   ['Products',['RBM/ABM','HQ','Product line','Product','Bags purchased','Kg','Discount (\u20b9)'],Object.values(pm).sort((a,b)=>b[4]-a[4])]];
- rX={S,bad:all.filter(o=>o.rbm=='Unmapped'||o.cf).map(o=>[o.id,o.name,o.cat,o.city,o.state,o.rbm,o.hq,o.cf?'Sheet HQ differs from the usual HQ for this city':'Not mapped'])};rDet()}
+ rX={S,bad:all.filter(o=>o.rbm=='Unmapped'||o.cf).map(o=>[o.id,o.name,o.cat,o.city,o.state,o.rbm,o.hq,o.cf?'Sheet HQ differs from the usual HQ for this city':'Not mapped'])};rDet();rRev()}
+function rRev(){const hs=Object.keys(rL.ho).sort(),q=($('#rvq').value||'').toLowerCase(),A=D.outlets.filter(o=>!o.test),L=A.filter(o=>(o.hs=='Unmapped'||o.hs=='Manual'||o.cf)&&(!q||(o.name+' '+o.city+' '+o.id).toLowerCase().includes(q))).sort((a,b)=>(b.hs=='Unmapped')-(a.hs=='Unmapped')||a.state.localeCompare(b.state)||a.city.localeCompare(b.city));
+ $('#rrn').textContent=nf(A.filter(o=>o.hs=='Unmapped').length)+' unmapped, '+nf(A.filter(o=>o.hs=='Manual').length)+' set by hand'+(L.length>300?', showing 300 of '+nf(L.length):'');
+ $('#rrt').innerHTML=`<thead><tr><th>Outlet ID</th><th>Outlet</th><th>Type</th><th>City</th><th>State</th><th>Now</th><th>Set HQ</th></tr></thead><tbody>${L.slice(0,300).map(o=>`<tr><td>${xs(o.id)}</td><td>${xs(o.name)}</td><td>${o.cat}</td><td>${xs(o.city)}</td><td>${xs(o.state)}</td><td>${xs(o.rbm+' / '+o.hq+(o.cf?' (check)':''))}</td><td><select data-ro="${xs(o.id)}" aria-label="HQ for ${xs(o.name)}"><option value="">${o.hs=='Manual'?'Auto (remove manual)':'Choose HQ\u2026'}</option>${hs.map(h=>`<option${o.hs=='Manual'&&o.hq==h?' selected':''}>${xs(h)}</option>`).join('')}</select></td></tr>`).join('')}</tbody>`}
+async function rSave(rows){if(TEAM){$('#rrmsg').textContent='This is the view-only team copy. Make manual HQ changes in the owner copy, then export the team data.';return}
+ raw.ov=rows;M.ov={name:'Manual HQ',t:Date.now()};try{await dbp('readwrite',s=>s.put({name:'Manual HQ',rows,t:Date.now()},'ov'))}catch(_){}
+ fstat();savedUI();mapRBM();rRev();$('#rrmsg').innerHTML='Saved. <button id="rupd" class="pri">Update numbers</button>'}
+$('#rrt').onchange=e=>{const id=e.target.dataset.ro;if(!id)return;const hq=e.target.value,o=D.byId.get(id);if(!o)return;let rows=(raw.ov||[]).filter(r=>!(g(r,'outlet id')==id&&g(r,'level')!='city'));
+ if(hq){rows.push({'outlet id':id,hq,level:'outlet',state:o.state,city:o.city});if($('#rcity').checked){rows=rows.filter(r=>!(g(r,'level')=='city'&&g(r,'state')==o.state&&rhk(g(r,'city'))==rhk(o.city)));rows.push({'outlet id':'',hq,level:'city',state:o.state,city:o.city})}}
+ rSave(rows)};
+$('#rrmsg').onclick=e=>{if(e.target.id=='rupd'){$('#rrmsg').textContent='';slow(renderR,'Updating RBM\u2026')}};$('#rvq').oninput=rRev;$('#rclrm').onclick=()=>rSave([]);
 function rDet(){if(!rX)return;const[n,H,R]=rX.S.find(s=>s[0]=={c:'Coupons',o:'Outlets',u:'Customers',p:'Products'}[rS]),q=rQ?R.filter(r=>r.join(' ').toLowerCase().includes(rQ)):R;
  rTbl('#rd',H,q.slice(0,rN),99);$('#rcnt').textContent=nf(q.length)+' rows';$('#rmore').hidden=q.length<=rN;$('#rsel').value=rS}
 function exportR(){if(!rX)return;const A=XLSX.utils.aoa_to_sheet;
- xdl([['Filters',fl([['Dates',$('#d-n').textContent],['RBM/ABM',sLbl(rF.r)],['HQ',sLbl(rF.h)],['State',sLbl(rF.s)],['Outlet type',sLbl(rF.t)],['Group by',$('#rg').selectedOptions[0].text]])],['RBM summary',ts($('#rt'))],...rX.S.map(([n,H,R])=>[n,A([H,...R].map(r=>r.map(rSan)))]),['Unmapped and misplaced',A([['Outlet ID','Outlet','Type','City','State','RBM/ABM','HQ','Issue'],...rX.bad])]],'rbm-report-'+new Date().toISOString().slice(0,10)+'.xlsx')}
+ xdl([['Filters',fl([['Dates',$('#d-n').textContent],['RBM/ABM',sLbl(rF.r)],['HQ',sLbl(rF.h)],['State',sLbl(rF.s)],['Outlet type',sLbl(rF.t)],['Group by',$('#rg').selectedOptions[0].text],['Test accounts',F.test?'Included':'Excluded']])],['RBM summary',ts($('#rt'))],...rX.S.map(([n,H,R])=>[n,A([H,...R].map(r=>r.map(rSan)))]),['Unmapped and misplaced',A([['Outlet ID','Outlet','Type','City','State','RBM/ABM','HQ','Issue'],...rX.bad])]],'rbm-report-'+new Date().toISOString().slice(0,10)+'.xlsx')}
 $('#rg').onchange=e=>{rG=e.target.value;slow(renderR,'Updating RBM\u2026')};$('#rsel').onchange=e=>{rS=e.target.value;rN=100;rDet()};$('#rq').oninput=e=>{rQ=e.target.value.toLowerCase();rN=100;rDet()};$('#rmore').onclick=()=>{rN+=200;rDet()};
 $('#rf2').onclick=e=>{if(e.target.id=='rclr'){rF={r:'All',h:'All',s:'All',t:'All'};slow(renderR,'Updating RBM\u2026')}else if(e.target.id=='xlr')exportR()};
+const XB='#xlo,#xlc,#xlp,#xlr,#xln,#bkxl';
+function xbOff(){window._xb=0;done();document.querySelectorAll(XB).forEach(b=>b.disabled=false)}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest(XB);if(!b||b._go)return;e.stopImmediatePropagation();e.preventDefault();if(window._xb)return;window._xb=1;window._xdl=0;
+ document.querySelectorAll(XB).forEach(x=>x.disabled=true);busy('Creating your Excel file\u2026 this can take a minute, please wait and don\u2019t click again');await tick();
+ b.disabled=false;b._go=1;try{b.click()}catch(x){console.error(x)}b._go=0;b.disabled=true;if(!window._xdl)xbOff()},true);
+$('#rtest').onchange=e=>{F.test=!e.target.checked;$('#t-test').checked=F.test;slow(renderR,'Updating RBM\u2026')};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>D.outlets.length&&render());
 addEventListener('resize',()=>D.outlets.length&&render());
 </script></main>
