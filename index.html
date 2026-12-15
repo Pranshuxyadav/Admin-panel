@@ -244,6 +244,21 @@ h1,.wm,.kpi .n,.pd b{font-family:"Fraunces",Georgia,serif}
 #bv .bgrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 #bv label.bl{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--mute)}
 #bv select,#bv input[type=text],#bv input[type=number],#bv input[type=date]{max-width:100%}
+#bv .bgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:6px}
+#bv .bgrp{border:1px solid var(--line);border-radius:10px;padding:4px 12px 8px;margin:0;min-width:0}
+#bv .bgrp legend{font-size:12px;font-weight:600;color:var(--mute);padding:0 6px}
+#bv .bk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink);padding:3px 0;cursor:pointer}
+#bv .bk[hidden],#bv .bgrp[hidden]{display:none}
+#bv details#b-pick>summary{cursor:pointer;font-weight:600;padding:4px 0}
+#bv .bchip{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+#bv .bchip button{border:0;border-radius:0;margin:0}
+#bv .bchip button.bx{border-left:1px solid var(--line)}
+/* ===== Access by HQ ===== */
+#acc{margin:10px 0}
+#acc>summary{cursor:pointer;padding:10px 14px}
+#acc .abody{padding:0 14px 14px}
+#acc .brow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:8px 0}
+body.team #acc{display:none!important}
 </style></head><body><a class="skip" href="#main">Skip to main content</a><div id="lbar" aria-hidden="true"></div>
 <header class="site" id="top"><div class="hin">
  <a class="brand" href="#top"><span class="logo" id="logo"></span><span class="bt">Admin Panel</span></a>
@@ -257,7 +272,7 @@ h1,.wm,.kpi .n,.pd b{font-family:"Fraunces",Georgia,serif}
  <button type="button" id="b-theme" aria-pressed="false" title="Switch between light and dark mode">Dark mode</button>
  <button type="button" id="b-menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">&#9776;</button>
 </div></header>
-<div id="status" role="status" aria-live="polite" hidden></div><div id="lock" hidden><div class="card lockc"><div class="logo" id="logo2"></div><h1>Team dashboard</h1><p class="st">Enter the team password to open the dashboard.</p><p class="fact" aria-hidden="true"></p><input type="password" id="lpw" placeholder="Password" autocomplete="current-password" aria-label="Password" style="width:100%;margin:6px 0"><button class="pri" id="lgo">Unlock</button><p class="st" id="lmsg" role="status"></p></div></div><main id="main" tabindex="-1">
+<div id="status" role="status" aria-live="polite" hidden></div><div id="lock" hidden><div class="card lockc"><div class="logo" id="logo2"></div><h1>Team dashboard</h1><p class="st">Enter your password to open the dashboard.</p><p class="fact" aria-hidden="true"></p><input type="password" id="lpw" placeholder="Password" autocomplete="current-password" aria-label="Password" style="width:100%;margin:6px 0"><button class="pri" id="lgo">Unlock</button><p class="st" id="lmsg" role="status"></p></div></div><main id="main" tabindex="-1">
 <h1>Outlet and voucher dashboard</h1>
 <p class="sub">Keep the tab open as cleaning and linking of data happen in your browser.</p>
 <div class="drop" id="drop">
@@ -266,6 +281,12 @@ h1,.wm,.kpi .n,.pd b{font-family:"Fraunces",Georgia,serif}
  <span class="st">Drop the outlets, users, vouchers, recommendations, nutrition plans and customers files together or one at a time. Each file is recognised by its columns. By default new files are added to the data already saved: matching records are updated and older records are kept.</span>
  <span class="st" id="tinfo"></span><span class="st" id="fs"></span><span class="st" id="sv"></span><span class="st" id="xmsg" role="status"></span>
 </div>
+<details id="acc" class="card"><summary><b>Access by HQ</b> <span class="st">one password per HQ, one shared login box</span></summary><div class="abody">
+ <p class="st">Load all your files first. Each HQ gets its own password and, after logging in, sees only that HQ. Senior management gets a password for everything. Passwords need 12+ characters and must all be different. Leave an HQ empty to give it no access. Then export and upload every file in the zip to your host.</p>
+ <div class="brow"><label class="st">Senior management <input type="text" id="acc-s" placeholder="password for all data" autocomplete="off" spellcheck="false" style="width:260px;font-family:monospace"></label><button id="acc-gen">Generate all passwords</button><button class="pri" id="acc-x">Export access bundles</button><span class="st" id="acc-m" role="status"></span></div>
+ <div class="tw"><table id="acc-t"></table></div>
+</div></details>
+
 <div class="chips" id="tabs" style="margin:12px 0"></div>
 <div class="bar" id="dbar" hidden><span class="st">Date</span>
  <select id="d-pre" aria-label="Period"><option value="">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="tm">This month</option><option value="lm">Last month</option><option value="ty">This year</option><option value="ly">Last year</option></select>
@@ -387,7 +408,7 @@ h1,.wm,.kpi .n,.pd b{font-family:"Fraunces",Georgia,serif}
  </div></div>
 <div id="bv" hidden>
  <h2 style="font-size:16px">Builder</h2>
- <p class="st">Make your own report. Choose a data set, pick and rename what you want to show, then download it. Use the date bar above to limit the period.</p>
+ <p class="st">Make your own report. Choose a data set, tick the fields you want, rename them, then view or download it. Use the date bar above to limit the period.</p>
  <div class="bsec" id="b-sec"></div>
  <div class="card" id="b-ctl"></div>
  <div class="card w" id="b-out" style="margin-top:10px"></div>
@@ -402,7 +423,7 @@ h1,.wm,.kpi .n,.pd b{font-family:"Fraunces",Georgia,serif}
 <details><summary>How do I save or share what I am looking at?</summary><div><p>Use Download Excel for a workbook with your filters applied, Copy table to paste the rows shown into a spreadsheet, Print for a clean paper or PDF copy, or Copy link to share this page.</p></div></details>
 <details><summary>How are unique customers counted?</summary><div><p>Customers are identified by phone number first, and each person is counted once unless they return after 12 months or more. The full rules are in the How this dashboard works section.</p></div></details>
 <details><summary>I forgot the team password. Can it be recovered?</summary><div><p>No. The password is never stored, so it cannot be recovered. Ask the owner to export the team data again with a new password.</p></div></details>
-<details><summary>What does this page store in my browser?</summary><div><p>Your saved CSV data, your light or dark choice and your cookie choice. If you accept all, it also remembers the campaign tags (UTM) from the link you arrived on, for this visit only. You can change your choice any time from Cookie settings at the bottom of the page.</p></div></details>
+<details><summary>What does this page store in my browser?</summary><div><p>Your saved CSV data, your light or dark choice and your cookie choice. If you save a table in the Builder tab, its layout is kept in this browser and in a small cookie (so it is there next time), and the Builder remembers the last table you used. If you accept all, it also remembers the campaign tags (UTM) from the link you arrived on, for this visit only. You can change your choice any time from Cookie settings at the bottom of the page.</p></div></details>
 <details><summary>Something went wrong. What should I do?</summary><div><p>Error messages appear at the top of the page in red, with what failed. Try the action again, check that the file is a CSV export, and use the Contact button if it keeps happening.</p></div></details>
 </section>
 
@@ -410,7 +431,7 @@ h1,.wm,.kpi .n,.pd b{font-family:"Fraunces",Georgia,serif}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
-const TEAM=true;
+const TEAM=false;
 const $=s=>document.querySelector(s),g=(r,k)=>String(r[k]??'').trim(),nf=n=>Math.round(n).toLocaleString('en-IN');
 const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,20)));
 const FACTS=['the RBM tab crowns the top seller \u{1F451} for every product line, product and life stage.','you can drop all the files in at once. The dashboard works out which file is which from its columns.','a customer is counted as New on their first validated purchase, and counted again after 12 months.','proposal coupons are credited to the NC who built the plan, but only once the coupon is validated.','every Download Excel button exports exactly what you see, with your filters and dates.','the date range you set applies to every tab.','test accounts are left out by default. Untick the box to bring them back.','an outlet counts as GC when the store has accepted the privacy policy.','Vet Life Growth is the only Vet Life product for puppies. The rest suit all life stages.','stores in the HQ sheet use its HQ. Other stores are placed by city, then by state.','the Products tab splits sales by life stage: puppy, kitten, adult and all life stages.','filter buttons let you pick several values at once, such as three states together.','prescription coupons count in the territory of the outlet that made the recommendation.','the Customers tab can look up many phone numbers at once and list their coupons.','your files stay in your browser. The dashboard does not upload them anywhere.'];let fcI=Math.floor(Math.random()*FACTS.length);
@@ -590,9 +611,9 @@ function buildC(){
  const link=(r,cat)=>{const icid=g(r,'internal customer id'),sa=g(r,'sender account'),o=pick(icid,sa,cat,g(r,'contact').toLowerCase());if(!o){if((nmx.get(sa.toLowerCase())||[]).length>1||(icm.get(icid)||[]).length>1)lAmb++;else lNone++}return o};
  const ev=[];
  (raw.rx||[]).forEach(r=>{if(g(r,'proposal status').toLowerCase()=='annullato')return;const k=ks(g(r,'phone number'),g(r,'email'),g(r,'name')+' '+g(r,'lastname'));if(!k)return;const cat=catOf(g(r,'category')),o=link(r,cat);
-  ev.push({k,d:g(r,'date').slice(0,10),t:g(r,'date'),pl:g(r,'product line'),pr:g(r,'product'),st:o?o.state:'Unknown',ct:o?o.city:'Unknown',src:o?o.cat:cat?cat+(cat=='Store'?' (unlinked)':''):'Unknown',kind:/racc/i.test(g(r,'type'))?'Recommendation':'Prescription',ok:g(r,'store voucher')=='used',nm:(g(r,'name')+' '+g(r,'lastname')).trim(),ph:g(r,'phone number'),em:g(r,'email'),o})});
+  ev.push({k,d:g(r,'date').slice(0,10),t:g(r,'date'),pl:g(r,'product line'),pr:g(r,'product'),st:o?o.state:'Unknown',ct:o?o.city:'Unknown',src:o?o.cat:cat?cat+(cat=='Store'?' (unlinked)':''):'Unknown',kind:/racc/i.test(g(r,'type'))?'Recommendation':'Prescription',ok:g(r,'store voucher')=='used',nm:(g(r,'name')+' '+g(r,'lastname')).trim(),ph:g(r,'phone number'),em:g(r,'email'),o,rw:r})});
  (raw.np||[]).forEach(r=>{if(g(r,'status').toLowerCase()=='deleted')return;const k=ks(g(r,'phone number'),g(r,'email'),g(r,'name')+' '+g(r,'lastname'));if(!k)return;
-  ev.push({k,id:g(r,'id'),d:g(r,'date').slice(0,10),t:g(r,'date'),pl:g(r,'product line').replace(/ Grain Free/i,'').replace('N&D Low Ancestral','N&D Ancestral').replace(/Canine$/,'canine'),pr:g(r,'product'),st:cleanState(g(r,'state/province'))||'Unknown',ct:ti(g(r,'city'))||'Unknown',src:'NC plan',nc:g(r,'proposal account')||'Unassigned',kind:'Nutrition plan',ok:g(r,'status').toLowerCase()=='confirmed',nm:(g(r,'name')+' '+g(r,'lastname')).trim(),ph:g(r,'phone number'),em:g(r,'email')})});
+  ev.push({k,id:g(r,'id'),d:g(r,'date').slice(0,10),t:g(r,'date'),pl:g(r,'product line').replace(/ Grain Free/i,'').replace('N&D Low Ancestral','N&D Ancestral').replace(/Canine$/,'canine'),pr:g(r,'product'),st:cleanState(g(r,'state/province'))||'Unknown',ct:ti(g(r,'city'))||'Unknown',src:'NC plan',nc:g(r,'proposal account')||'Unassigned',kind:'Nutrition plan',ok:g(r,'status').toLowerCase()=='confirmed',nm:(g(r,'name')+' '+g(r,'lastname')).trim(),ph:g(r,'phone number'),em:g(r,'email'),rw:r})});
  const vf=new Map((D.allV||[]).map(v=>[v.code,v])),outFor=(code,icid,nm)=>{const a=vf.get(code),o0=a&&D.byId.get(a.oid);if(o0)return o0;return pick(icid,nm,undefined,'')};
  const PV=(raw.pv||[]).map(r=>{const st=g(r,'state').toLowerCase();return{code:g(r,'code'),st,cr:g(r,'date'),ua:g(r,'used at'),pid:g(r,'proposal'),pl:g(r,'product line'),pr:g(r,'product'),bg:parseFloat(g(r,'bag'))||0,ncn:g(r,'proposal name')||g(r,'proposal account'),amt:parseFloat(g(r,'amount'))||0,nm:g(r,'used in contact'),o:st=='used'?outFor(g(r,'code'),g(r,'used in internal customer id'),g(r,'used in contact')):null}});
  const RV=(raw.rv||[]).map(r=>{const st=g(r,'state').toLowerCase(),ds=Object.keys(r).filter(k=>/^discount\d+$/.test(k)).map(k=>parseFloat(r[k])).filter(x=>x>0),un=g(r,'used on').split(' - ')[0].trim();return{code:g(r,'code'),st,cr:g(r,'date'),ua:g(r,'uset at'),pl:g(r,'producr line purchased'),pr:g(r,'product purchased'),bg:parseFloat(g(r,'bag purchased'))||0,spp:g(r,'species purchased').toLowerCase(),amt:st=='used'?(parseFloat(g(r,'recognized discount'))||null):null,lo:ds.length?Math.min(...ds):null,hi:ds.length?Math.max(...ds):null,ph:g(r,'customer phone'),nm:un,o:st=='used'?outFor(g(r,'code'),g(r,'used on internal customer id'),un):null}});
@@ -855,6 +876,7 @@ $('#tex').onclick=async()=>{const m=$('#xmsg'),p=$('#tpw').value;
   m.textContent='Saved team-data.zip with '+files.length+' data part'+(files.length>1?'s':'')+' ('+(tot/1048576).toFixed(1)+' MB in total, largest '+(big/1048576).toFixed(1)+' MB). Unzip it and upload every file in it to GitHub, replacing the old ones.'+(dropped?' Left out '+nf(dropped)+' deleted plans and cancelled recommendations, which are never counted.':'')}catch(e){m.textContent='Could not export the team data.'}};
 if(TEAM){const unlock2=async()=>{const m=$('#lmsg'),b=$('#lgo'),p=$('#lpw').value;if(!p)return;b.disabled=true;m.textContent='Checking password...';
   try{if(!(window.crypto&&crypto.subtle&&window.DecompressionStream))throw new Error('nocrypto');
+   if(await window.accTry(p,m,b)){b.disabled=false;return}
    let mf;try{const r=await fetch('manifest.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;mf=await r.json()}catch(e){m.textContent='Could not load the data. Open this page from its web address.';b.disabled=false;return}
    const tmp={};let n=0;
    for(const f of mf.parts){m.textContent='Loading part '+(++n)+' of '+mf.parts.length+'...';let r;try{r=await fetch(f+'?v='+mf.id,{cache:'no-store'});if(!r.ok)throw 0}catch(e){m.textContent='Could not load '+f+'. If the data was just updated, try again in a few minutes.';b.disabled=false;return}
@@ -998,8 +1020,8 @@ addEventListener('resize',()=>D.outlets.length&&render());
 /* ===== Builder tab: table builder + pivot builder ===== */
 (()=>{
 const bv=()=>document.getElementById('bv');
-const DS=[['v','Vouchers validated at outlets'],['e','Plans & recommendations'],['p','Product purchases (vouchers used)'],['q','Proposal vouchers created (used or not)'],['o','Outlets']];
-const DTX={v:'validation date',e:'creation date',p:'validation date (used on)',q:'creation date',o:''};
+const DS=[['v','Vouchers used at outlets'],['e','Plans & recommendations'],['p','Product purchases (vouchers used)'],['q','Proposal vouchers created (used or not)'],['o','Outlets']];
+const DTX={v:'used-on date',e:'created-on date',p:'used-on date',q:'created-on date',o:''};
 const NEED={v:'vouchers',e:'recommendations and nutrition plans',p:'proposal and prescription vouchers',q:'proposal vouchers',o:'outlets'};
 const cap=s=>{s=String(s||'');return s?s[0].toUpperCase()+s.slice(1):''};
 const wk=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return'';const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(0,10)};
@@ -1007,20 +1029,20 @@ const dp=d=>({_d:d||'',date:d||'',week:wk(d),month:d?String(d).slice(0,7):'',yea
 const dpf=l=>[['date',l,'d'],['week','Week starting','d'],['month','Month','d'],['year','Year','s']];
 const HQF=[['hq','HQ','s'],['rbm','RBM/ABM','s']];
 const PID=['Person ID (one per customer)'];
-const PF0=[['code','Voucher code','s'],['src','Voucher source','s'],['status','Status','s'],['pl','Product line','s'],['pr','Product','s'],['sp','Species','s'],['ls','Life stage','s'],['bagl','Bag size','s'],['bag','Bag size (kg)','n'],['amt','Discount used','n','inr'],['nc','NC','s'],['nm','Customer / contact','s'],['oname','Outlet','s'],['otype','Outlet type','s'],['city','City','s'],['state','State','s'],...HQF];
+const PF0=[['code','Codice','s'],['src','Voucher source','s'],['status','Status','s'],['pl','Product line','s'],['pr','Product','s'],['sp','Species','s'],['ls','Life stage','s'],['bagl','Bag size','s'],['bag','Bag size (kg)','n'],['amt','Discount used','n','inr'],['nc','Proposer','s'],['nm','Customer / contact','s'],['oname','Used at','s'],['otype','Outlet type','s'],['city','City','s'],['state','State','s'],...HQF];
 const FD={
- v:[...dpf('Validated on'),['code','Voucher code','s'],['type','Voucher type','s'],['amt','Voucher amount','n','inr'],['nc','NC (proposal vouchers)','s'],['prod','Product (promo)','s'],['cust','Customer name','s'],['ph','Customer phone','s'],['em','Customer email','s'],['cu',PID[0],'s'],['oid','Outlet ID','s'],['oname','Validated at outlet','s'],['otype','Outlet type','s'],['city','City','s'],['state','State','s'],...HQF],
- e:[...dpf('Created on'),['kind','Kind','s'],['src','Created by (source)','s'],['oname','Created by outlet','s'],['otype','Outlet type','s'],['nc','NC','s'],['nm','Customer name','s'],['ph','Customer phone','s'],['em','Customer email','s'],['p',PID[0],'s'],['pl','Product line','s'],['pr','Product','s'],['ls','Life stage','s'],['st','State','s'],['ct','City','s'],['u','Counted as','s'],['ok','Validated','s'],['code','Voucher code','s'],['vamt','Voucher amount','n','inr'],['vd','Voucher validated on','d'],['fu','Unique customer (1/0)','n'],['fv','Validated (1/0)','n'],['ff','Follow-up (1/0)','n'],...HQF],
+ v:[...dpf('Used on'),['code','Codice','s'],['type','Voucher type','s'],['amt','Voucher amount','n','inr'],['nc','Proposer','s'],['prod','Product (promo)','s'],['cust','Customer name','s'],['ph','Customer phone','s'],['em','Customer email','s'],['cu',PID[0],'s'],['oid','Outlet ID','s'],['oname','Used at','s'],['otype','Outlet type','s'],['city','City','s'],['state','State','s'],...HQF],
+ e:[...dpf('Created on'),['kind','Kind','s'],['src','Created by (source)','s'],['oname','Created by outlet','s'],['otype','Outlet type','s'],['nc','Proposer','s'],['nm','Customer name','s'],['ph','Customer phone','s'],['em','Customer email','s'],['p',PID[0],'s'],['pl','Product line','s'],['pr','Product','s'],['ls','Life stage','s'],['st','State','s'],['ct','City','s'],['u','Counted as','s'],['ok','Voucher used','s'],['code','Codice','s'],['vamt','Voucher amount','n','inr'],['vd','Used on','d'],['fu','Unique customer (1/0)','n'],['fv','Voucher used (1/0)','n'],['ff','Follow-up (1/0)','n'],...HQF],
  p:[...dpf('Used on'),['cr','Created on','d'],...PF0],
  q:[...dpf('Created on'),['ua','Used on','d'],['used','Used (1/0)','n'],...PF0],
- o:[['id','Outlet ID','s'],['name','Outlet','s'],['type','Type','s'],['city','City','s'],['state','State','s'],...HQF,['hsrc','HQ mapped by','s'],['company','Company','s'],['contact','Contact','s'],['vn','Vouchers validated','n'],['pr','Prescription vouchers','n'],['pp','Proposal vouchers','n'],['di','Discount vouchers','n'],['amt','Voucher amount','n','inr'],['uc','Unique customers credited','n'],['cr','Plans & recommendations created','n'],['ncs','NCs validated here','s']]
+ o:[['id','Outlet ID','s'],['name','Outlet','s'],['type','Type','s'],['city','City','s'],['state','State','s'],...HQF,['hsrc','HQ mapped by','s'],['company','Company','s'],['contact','Contact','s'],['vn','Vouchers used','n'],['pr','Prescription vouchers','n'],['pp','Proposal vouchers','n'],['di','Discount vouchers','n'],['amt','Voucher amount','n','inr'],['uc','Unique customers credited','n'],['cr','Plans & recommendations created','n'],['ncs','Proposers (used here)','s']]
 };
 const DEF={
  v:{c:['date','code','type','amt','nc','prod','cust','oname','otype','city','state'],r:['state'],col:'type',vals:[['count','','Vouchers'],['sum','amt','Voucher amount']]},
  e:{c:['date','kind','src','nc','nm','ph','pl','pr','u','ok','st','ct'],r:['month'],col:'u',vals:[['count','','Plans & recommendations'],['distinct','p','Customers']]},
  p:{c:['date','code','src','pl','pr','ls','bagl','nc','oname','state'],r:['pl'],col:'src',vals:[['count','','Bags'],['sum','bag','Kg']]},
  q:{c:['date','code','status','pl','pr','nc','ua'],r:['pl'],col:'status',vals:[['count','','Vouchers']]},
- o:{c:['id','name','type','city','state','hq','rbm','vn','pr','pp','uc','amt'],r:['state'],col:'type',vals:[['count','','Outlets'],['sum','vn','Vouchers validated']]}
+ o:{c:['id','name','type','city','state','hq','rbm','vn','pr','pp','uc','amt'],r:['state'],col:'type',vals:[['count','','Outlets'],['sum','vn','Vouchers used']]}
 };
 const FMc={};
 const FM=ds=>FMc[ds]??=(()=>{const list=FD[ds].map(([k,l,t,f])=>({k,l,t,f:f||(t=='n'?'auto':t=='d'?'iso':'')})),by={};list.forEach(x=>by[x.k]=x);return{list,by}})();
@@ -1066,14 +1088,27 @@ const pDef=ds=>({ds,rows:[...DEF[ds].r,'',''].slice(0,3),rl:['','',''],rf:['iso'
 const LK='builder-last',PK='builder-presets';
 const lget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(_){return null}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
-let BS=null,NR=100,TIM=0;
+/* Saved tables live in this browser's storage and are mirrored in small cookies (one year). */
+const CKL='bld_tables',CKS='bld_last';
+const ckSet=(n,v)=>{try{document.cookie=n+'='+v+';max-age=31536000;path=/;SameSite=Lax'+(location.protocol=='https:'?';Secure':'')}catch(_){}};
+const ckGet=n=>{try{const m=document.cookie.match(new RegExp('(?:^|;\\s*)'+n+'=([^;]*)'));return m?m[1]:null}catch(_){return null}};
+const ckDel=n=>{try{document.cookie=n+'=;max-age=0;path=/'}catch(_){}};
+const packS=(sec,s)=>sec=='t'?['t',s.ds,s.cols.map(c=>(c.l||c.f!=dfmt(s.ds,c.k))?[c.k,c.l,c.f]:c.k),s.filters,s.s1,s.d1,s.s2,s.d2,s.tot?1:0]:['p',s.ds,s.rows,s.rl,s.rf,s.col,s.cl,s.cfm,s.vals.map(v=>[v.a,v.k,v.l,v.f]),s.filters,s.show,s.rt?1:0,s.ct?1:0,s.sort,s.top];
+const unS=a=>{if(a[0]=='t'){const[,ds,cols,filters,s1,d1,s2,d2,tot]=a;return['t',fixT({ds,cols:(cols||[]).map(c=>Array.isArray(c)?{k:c[0],l:c[1],f:c[2]}:{k:c,l:'',f:dfmt(ds,c)}),filters,s1,d1,s2,d2,tot:!!tot})]}
+ const[,ds,rows,rl,rf,col,cl,cfm,vals,filters,show,rt,ct,sort,top]=a;return['p',fixP({ds,rows,rl,rf,col,cl,cfm,vals:(vals||[]).map(v=>({a:v[0],k:v[1],l:v[2],f:v[3]})),filters,show,rt:!!rt,ct:!!ct,sort,top})]};
+function readPresets(){const a=(lget(PK)||[]).filter(p=>p&&p.id&&p.name&&(p.sec=='t'||p.sec=='p')&&p.s);const c=ckGet(CKL);
+ if(c){try{JSON.parse(decodeURIComponent(c)).forEach(x=>{try{const[id,name,...r]=x;if(a.some(y=>y.id==id))return;const[sec,s]=unS(r);a.push({id,name:String(name),sec,s})}catch(_){}})}catch(_){}}return a}
+function writePresets(a){lset(PK,a);if(!a.length){ckDel(CKL);return}
+ const keep=[];let len=6;for(let i=a.length-1;i>=0;i--){const it=[a[i].id,a[i].name,...packS(a[i].sec,a[i].s)],n=encodeURIComponent(JSON.stringify(it)).length+3;if(len+n>2300)continue;len+=n;keep.unshift(it)}
+ if(keep.length)ckSet(CKL,encodeURIComponent(JSON.stringify(keep)));else ckDel(CKL)}
+let BS=null,NR=100,TIM=0,FQ='',FO=true,FN='';
 function fixT(s){const d=DS.find(x=>x[0]==s.ds)?s.ds:'v',by=FM(d).by,b=tDef(d);s.ds=d;s.cols=(Array.isArray(s.cols)?s.cols:b.cols).filter(c=>c&&by[c.k]).map(c=>({k:c.k,l:String(c.l||''),f:c.f||by[c.k].f}));s.filters=fixF(s.filters,by);['s1','s2'].forEach(k=>{if(!by[s[k]])s[k]=''});s.d1=s.d1=='d'?'d':'a';s.d2=s.d2=='d'?'d':'a';s.tot=!!s.tot;return s}
 function fixF(a,by){return(Array.isArray(a)?a:[]).filter(f=>f&&by[f.k]&&OPS[by[f.k].t].some(o=>o[0]==f.op)).map(f=>({k:f.k,op:f.op,v:f.v==null?(f.op=='in'||f.op=='nin'?[]:''):f.v}))}
 function fixP(s){const d=DS.find(x=>x[0]==s.ds)?s.ds:'v',by=FM(d).by,b=pDef(d);s.ds=d;const dim=k=>by[k]&&by[k].t!='n';s.rows=[0,1,2].map(i=>dim((s.rows||[])[i])?s.rows[i]:'');s.rl=[0,1,2].map(i=>String((s.rl||[])[i]||''));s.rf=[0,1,2].map(i=>(s.rf||[])[i]||'iso');s.col=dim(s.col)?s.col:'';s.cl=String(s.cl||'');s.cfm=s.cfm||'iso';
  s.vals=(Array.isArray(s.vals)&&s.vals.length?s.vals:b.vals).filter(v=>v&&AGG.some(a=>a[0]==v.a)&&(v.a=='count'||by[v.k])).map(v=>({a:v.a,k:v.a=='count'?'':v.k,l:String(v.l||''),f:v.f||'auto'}));if(!s.vals.length)s.vals=b.vals;
  s.filters=fixF(s.filters,by);s.show=['v','g','r','c'].includes(s.show)?s.show:'v';s.rt=s.rt!==false;s.ct=s.ct!==false;s.sort=['l','v','a'].includes(s.sort)?s.sort:'l';s.top=Math.max(0,parseInt(s.top)||0);return s}
-function initState(){if(BS)return;const l=lget(LK)||{};BS={sec:l.sec=='p'?'p':'t',test:!!l.test,t:fixT(l.t||tDef('v')),p:fixP(l.p||pDef('v'))}}
-const persist=()=>lset(LK,BS);
+function initState(){if(BS)return;let l=lget(LK);if(!l){const c=ckGet(CKS);if(c){try{const a=JSON.parse(decodeURIComponent(c)),[sec,s]=unS(a.slice(1));l={sec,test:!!a[0],[sec]:s}}catch(_){}}}l=l||{};BS={sec:l.sec=='p'?'p':'t',test:!!l.test,t:fixT(l.t||tDef('v')),p:fixP(l.p||pDef('v'))}}
+function persist(){lset(LK,BS);try{const e=encodeURIComponent(JSON.stringify([BS.test?1:0,...packS(BS.sec,cur())]));if(e.length<1700)ckSet(CKS,e);else ckDel(CKS)}catch(_){}}
 const cur=()=>BS[BS.sec];
 
 /* ---------- filtering and sorting ---------- */
@@ -1176,23 +1211,35 @@ function filtHTML(s){const by=FM(s.ds).by,lst=fOpts(s.ds);return s.filters.map((
  if(f.op=='in'||f.op=='nin')v=msBtn('b:f'+i,'Values',optsFor(s.ds,f.k),Array.isArray(f.v)&&f.v.length?f.v:'All',x=>{f.v=x=='All'?[]:x;ctl();res();persist()});
  else if(f.op!='bl'&&f.op!='nb')v=`<input data-c="fv" data-i="${i}" type="${m.t=='n'?'number':m.t=='d'&&f.op!='has'?'date':'text'}"${m.t=='n'?' step="any"':''} value="${xs(Array.isArray(f.v)?'':f.v)}" placeholder="${f.op=='has'?'text to find':'value'}" aria-label="Filter value">`;
  return`<div class="bfr"><select data-c="fk" data-i="${i}" aria-label="Filter field">${so(lst,f.k)}</select><select data-c="fo" data-i="${i}" aria-label="Filter condition">${so(OPS[m.t],f.op)}</select>${v}<button class="bx" data-c="fd" data-i="${i}" aria-label="Remove filter">\u2715</button></div>`}).join('')+`<div class="brow"><button data-c="fa">+ Add filter</button><span class="bhint">All filters must match. The date bar at the top also applies.</span></div>`}
+const GRP={
+ v:[['Date',['date','week','month','year']],['Voucher',['code','type','amt','prod']],['Proposer',['nc']],['Customer',['cust','ph','em','cu']],['Used at',['oid','oname','otype']],['Location and team',['city','state','hq','rbm']]],
+ e:[['Date',['date','week','month','year']],['Plan or recommendation',['kind','src','pl','pr','ls','u','ok','fu','fv','ff']],['Proposer',['nc']],['Customer',['nm','ph','em','p','st','ct']],['Created by',['oname','otype']],['Voucher',['code','vamt','vd']],['Team',['hq','rbm']]],
+ p:[['Date',['date','week','month','year','cr']],['Voucher',['code','src','status','amt']],['Product',['pl','pr','sp','ls','bagl','bag']],['Proposer',['nc']],['Customer',['nm']],['Used at',['oname','otype','city','state']],['Team',['hq','rbm']]],
+ q:[['Date',['date','week','month','year','ua']],['Voucher',['code','src','status','used','amt']],['Product',['pl','pr','sp','ls','bagl','bag']],['Proposer',['nc']],['Customer',['nm']],['Used at',['oname','otype','city','state']],['Team',['hq','rbm']]],
+ o:[['Outlet',['id','name','type','company','contact']],['Location and team',['city','state','hq','rbm','hsrc']],['Activity (follows the date bar)',['vn','pr','pp','di','amt','uc','cr']],['Proposers',['ncs']]]};
+function grpOf(ds){const lst=FM(ds).list,seen=new Set(),out=[];(GRP[ds]||[]).forEach(([n,ks])=>{const f=ks.filter(k=>lst.some(x=>x.k==k));f.forEach(k=>seen.add(k));if(f.length)out.push([n,f])});const rest=lst.filter(x=>!seen.has(x.k)).map(x=>x.k);if(rest.length)out.push(['Other',rest]);return out}
+function pickHTML(s){const by=FM(s.ds).by,on=new Set(s.cols.map(c=>c.k));
+ return`<details id="b-pick"${FO?' open':''}><summary>Every field available <span class="st">(${s.cols.length} of ${FM(s.ds).list.length} ticked)</span></summary><div class="brow"><input type="text" id="b-fs" data-c="fs" value="${xs(FQ)}" placeholder="Search fields\u2026" aria-label="Search fields" style="width:200px"><button data-c="call">Tick all</button><button data-c="cclr">Untick all</button><button data-c="cdef">Default set</button></div><div class="bgrid2">${grpOf(s.ds).map(([n,ks])=>`<fieldset class="bgrp"><legend>${xs(n)}</legend>${ks.map(k=>`<label class="bk" data-l="${xs(by[k].l.toLowerCase())}"><input type="checkbox" data-c="ck" data-k="${xs(k)}"${on.has(k)?' checked':''}> ${xs(by[k].l)}</label>`).join('')}</fieldset>`).join('')}</div></details>`}
+function applyFq(){const q=FQ.trim().toLowerCase();document.querySelectorAll('#b-pick .bk').forEach(l=>{l.hidden=!!q&&!l.dataset.l.includes(q)});document.querySelectorAll('#b-pick .bgrp').forEach(g=>{g.hidden=![...g.querySelectorAll('.bk')].some(l=>!l.hidden)})}
 function ctl(){const el=document.getElementById('b-ctl');if(!el)return;const s=cur(),by=FM(s.ds).by,sec=BS.sec;
- const presets=(lget(PK)||[]).filter(p=>p&&p.sec==sec),pn0=(document.getElementById('b-pn')||{}).value||'';
- let h=`<div class="brow"><label class="st">Data <select data-c="ds" aria-label="Data set">${so(DS,s.ds)}</select></label><label class="bl"><input type="checkbox" data-c="test"${BS.test?' checked':''}> Include test accounts</label><span class="bhint">${s.ds=='o'?'Outlet counts follow the date bar (validation and creation dates).':'The date bar filters by '+DTX[s.ds]+'.'}</span></div>`;
- h+=`<div class="brow"><span class="st">Saved layouts</span><select data-c="pl" aria-label="Saved layouts">${so(presets.map(p=>[p.id,p.name]),'','Choose\u2026')}</select><button data-c="ld">Open</button><button data-c="dl">Delete</button><input id="b-pn" data-c="pn" type="text" value="${xs(pn0)}" placeholder="Name this layout" aria-label="Layout name" style="width:170px"><button data-c="sv">Save current</button><button data-c="xe" title="Download all saved layouts to share with teammates">Export</button><button data-c="xi" title="Load layouts a teammate exported">Import</button><span class="st" id="b-pm" role="status"></span></div>`;
+ const mine=readPresets().filter(p=>p.sec==sec),pn0=(document.getElementById('b-pn')||{}).value||FN;
+ let h=`<div class="brow"><span class="st">${sec=='t'?'My saved tables':'My saved pivots'}</span>${mine.length?mine.map(p=>`<span class="bchip"><button data-c="ld" data-id="${xs(p.id)}" title="Open ${xs(p.name)}">${xs(p.name)}</button><button class="bx" data-c="dl" data-id="${xs(p.id)}" aria-label="Delete ${xs(p.name)}" title="Delete">\u2715</button></span>`).join(''):'<span class="bhint">None yet. Build one below, give it a name and press Save.</span>'}</div>`;
+ h+=`<div class="brow"><label class="st">Data <select data-c="ds" aria-label="Data set">${so(DS,s.ds)}</select></label><label class="bl"><input type="checkbox" data-c="test"${BS.test?' checked':''}> Include test accounts</label><span class="bhint">${s.ds=='o'?'Outlet counts follow the date bar (used-on and created-on dates).':'The date bar filters by '+DTX[s.ds]+'.'}</span></div>`;
  if(sec=='t'){const lst=fOpts(s.ds);
-  h+=`<div class="bh">Columns</div><div class="brow">${msBtn('b:cols','Add or remove',lst,s.cols.length==lst.length?'All':s.cols.map(c=>c.k),v=>{const keys=v=='All'?lst.map(x=>x[0]):v,old=s.cols.filter(c=>keys.includes(c.k)),add=keys.filter(k=>!old.some(c=>c.k==k)).map(k=>({k,l:'',f:dfmt(s.ds,k)}));s.cols=[...old,...add];ctl();res();persist()})}<button data-c="call">All fields</button><button data-c="cdef">Default set</button><button data-c="cclr">Clear</button><span class="bhint">Use the arrows to reorder. Type a name to relabel a column; choose how numbers and dates look.</span></div>`;
-  h+=s.cols.map((c,i)=>{const m=by[c.k];return`<div class="bcr"><span class="bmv"><button data-c="cu" data-i="${i}" aria-label="Move up"${i==0?' disabled':''}>\u25B2</button><button data-c="cd" data-i="${i}" aria-label="Move down"${i==s.cols.length-1?' disabled':''}>\u25BC</button></span><input type="text" data-c="cl" data-i="${i}" value="${xs(c.l)}" placeholder="${xs(m.l)}" aria-label="Label for ${xs(m.l)}">${m.t!='s'?`<select data-c="cf" data-i="${i}" aria-label="Format">${fmtOpts(m,c.f)}</select>`:''}<span class="bfn">${c.l?xs(m.l):''}</span><button class="bx" data-c="cx" data-i="${i}" aria-label="Remove column">\u2715</button></div>`}).join('')||'<p class="st">No columns yet. Use Add or remove above.</p>';
+  h+=`<div class="bh">1. Choose what to show</div>`+pickHTML(s);
+  h+=`<div class="bh">2. Your columns, in this order</div><div class="bhint">Use the arrows to reorder. Type a name to relabel a column, and choose how numbers and dates look.</div>`;
+  h+=s.cols.map((c,i)=>{const m=by[c.k];return`<div class="bcr"><span class="bmv"><button data-c="cu" data-i="${i}" aria-label="Move up"${i==0?' disabled':''}>\u25B2</button><button data-c="cd" data-i="${i}" aria-label="Move down"${i==s.cols.length-1?' disabled':''}>\u25BC</button></span><input type="text" data-c="cl" data-i="${i}" value="${xs(c.l)}" placeholder="${xs(m.l)}" aria-label="Label for ${xs(m.l)}">${m.t!='s'?`<select data-c="cf" data-i="${i}" aria-label="Format">${fmtOpts(m,c.f)}</select>`:''}<span class="bfn">${c.l?xs(m.l):''}</span><button class="bx" data-c="cx" data-i="${i}" aria-label="Remove column">\u2715</button></div>`}).join('')||'<p class="st">No columns yet. Tick some fields above.</p>';
   h+=`<div class="bh">Sort</div><div class="brow"><select data-c="s1" aria-label="Sort by">${so(lst,s.s1,'(no sorting)')}</select><select data-c="d1">${so([['a','A \u2192 Z / low \u2192 high'],['d','Z \u2192 A / high \u2192 low']],s.d1)}</select><span class="st">then</span><select data-c="s2" aria-label="Then sort by">${so(lst,s.s2,'(none)')}</select><select data-c="d2">${so([['a','A \u2192 Z / low \u2192 high'],['d','Z \u2192 A / high \u2192 low']],s.d2)}</select><label class="bl"><input type="checkbox" data-c="tot"${s.tot?' checked':''}> Add a totals row</label></div>`}
  else{const dims=fOpts(s.ds,f=>f.t!='n');
-  h+=`<div class="bh">Rows (grouped in this order)</div>`+[0,1,2].map(i=>{const k=s.rows[i],m=by[k];return`<div class="bcr"><span class="st">Level ${i+1}</span><select data-c="pr" data-i="${i}" aria-label="Row field ${i+1}">${so(dims,k,'\u2014 none \u2014')}</select>${k?`<input type="text" data-c="prl" data-i="${i}" value="${xs(s.rl[i])}" placeholder="${xs(m.l)}" aria-label="Heading">${m.t=='d'?`<select data-c="prf" data-i="${i}" aria-label="Date format">${so(DF,s.rf[i])}</select>`:''}`:''}</div>`}).join('');
+  h+=`<div class="bh">1. Rows (grouped in this order)</div>`+[0,1,2].map(i=>{const k=s.rows[i],m=by[k];return`<div class="bcr"><span class="st">Level ${i+1}</span><select data-c="pr" data-i="${i}" aria-label="Row field ${i+1}">${so(dims,k,'\u2014 none \u2014')}</select>${k?`<input type="text" data-c="prl" data-i="${i}" value="${xs(s.rl[i])}" placeholder="${xs(m.l)}" aria-label="Heading">${m.t=='d'?`<select data-c="prf" data-i="${i}" aria-label="Date format">${so(DF,s.rf[i])}</select>`:''}`:''}</div>`}).join('');
   const cm=by[s.col];
-  h+=`<div class="bh">Columns (optional)</div><div class="bcr"><select data-c="pc" aria-label="Column field">${so(dims,s.col,'\u2014 none \u2014')}</select>${s.col?`<input type="text" data-c="pcl" value="${xs(s.cl)}" placeholder="${xs(cm.l)}" aria-label="Heading">${cm.t=='d'?`<select data-c="pcf" aria-label="Date format">${so(DF,s.cfm)}</select>`:''}`:''}</div>`;
-  h+=`<div class="bh">Values to calculate</div>`+s.vals.map((v,i)=>{const fl=v.a=='distinct'?fOpts(s.ds):v.a=='sum'||v.a=='avg'?fOpts(s.ds,f=>f.t=='n'):fOpts(s.ds,f=>f.t!='s'),m=by[v.k],isNum=v.a=='sum'||v.a=='avg'||(v.a=='min'||v.a=='max')&&m&&m.t=='n';
+  h+=`<div class="bh">2. Columns (optional)</div><div class="bcr"><select data-c="pc" aria-label="Column field">${so(dims,s.col,'\u2014 none \u2014')}</select>${s.col?`<input type="text" data-c="pcl" value="${xs(s.cl)}" placeholder="${xs(cm.l)}" aria-label="Heading">${cm.t=='d'?`<select data-c="pcf" aria-label="Date format">${so(DF,s.cfm)}</select>`:''}`:''}</div>`;
+  h+=`<div class="bh">3. Values to calculate</div>`+s.vals.map((v,i)=>{const fl=v.a=='distinct'?fOpts(s.ds):v.a=='sum'||v.a=='avg'?fOpts(s.ds,f=>f.t=='n'):fOpts(s.ds,f=>f.t!='s'),m=by[v.k],isNum=v.a=='sum'||v.a=='avg'||(v.a=='min'||v.a=='max')&&m&&m.t=='n';
    return`<div class="bvr"><select data-c="pva" data-i="${i}" aria-label="Calculation">${so(AGG,v.a)}</select>${v.a!='count'?`<select data-c="pvk" data-i="${i}" aria-label="Field">${so(fl,v.k)}</select>`:''}<input type="text" data-c="pvl" data-i="${i}" value="${xs(v.l)}" placeholder="${xs(autoLbl(v,by))}" aria-label="Heading">${isNum||v.a=='count'||v.a=='distinct'?`<select data-c="pvf" data-i="${i}" aria-label="Number format">${so(NF,v.f)}</select>`:''}<button class="bx" data-c="vx" data-i="${i}" aria-label="Remove value"${s.vals.length<2?' disabled':''}>\u2715</button></div>`}).join('')+`<div class="brow"><button data-c="va">+ Add value</button></div>`;
   h+=`<div class="bh">Layout</div><div class="brow"><label class="st">Show values as <select data-c="pshow">${so([['v','Values'],['g','% of grand total'],['r','% of row total'],['c','% of column total']],s.show)}</select></label><label class="st">Sort rows <select data-c="psort">${so([['l','By row labels'],['v','Largest first (first value)'],['a','Smallest first (first value)']],s.sort)}</select></label><label class="st">Top <input type="number" min="0" data-c="ptop" value="${s.top||''}" placeholder="all" style="width:70px" aria-label="Limit rows"> rows</label><label class="bl"><input type="checkbox" data-c="prt"${s.rt?' checked':''}> Row totals</label><label class="bl"><input type="checkbox" data-c="pct"${s.ct?' checked':''}> Totals row</label></div>`}
- h+=`<div class="bh">Filters</div>`+filtHTML(s);
- el.innerHTML=h}
+ h+=`<div class="bh">${sec=='t'?'3':'4'}. Filters (optional)</div>`+filtHTML(s);
+ h+=`<div class="bh">Save for next time</div><div class="brow"><input id="b-pn" data-c="pn" type="text" value="${xs(pn0)}" placeholder="Name this ${sec=='t'?'table':'pivot'}" aria-label="Name" style="width:200px"><button class="pri" data-c="sv">Save this ${sec=='t'?'table':'pivot'}</button><button data-c="xe" title="Download your saved items as a file">Export</button><button data-c="xi" title="Load items exported by someone else">Import</button><span class="st" id="b-pm" role="status"></span></div><div class="bhint">Saved in this browser (storage and a small cookie), so it is still here next time. Your last table is remembered automatically.</div>`;
+ el.innerHTML=h;applyFq()}
 function sections(){const e=document.getElementById('b-sec');if(e)e.innerHTML=[['t','Table builder'],['p','Pivot builder']].map(([k,l])=>`<button data-c="sec" data-v="${k}" class="${BS.sec==k?'on':''}">${l}</button>`).join('')}
 
 /* ---------- downloads ---------- */
@@ -1210,11 +1257,14 @@ async function dP(){if(!LAST||!LAST.aoa)return;const t=LAST.aoa.A.map(r=>r.map(v
 
 /* ---------- saved layouts ---------- */
 function pmsg(t){const e=document.getElementById('b-pm');if(e)e.textContent=t}
-function saveP(){const n=(document.getElementById('b-pn').value||'').trim();if(!n){pmsg('Type a name first.');return}const a=lget(PK)||[],o=a.find(p=>p.sec==BS.sec&&p.name.toLowerCase()==n.toLowerCase()),rec={id:o?o.id:'p'+Date.now().toString(36),name:n,sec:BS.sec,s:JSON.parse(JSON.stringify(cur()))};if(o)a[a.indexOf(o)]=rec;else a.push(rec);lset(PK,a);ctl();pmsg(o?'Updated "'+n+'".':'Saved "'+n+'".')}
-function loadP(){const id=(document.querySelector('#bv [data-c=pl]')||{}).value;if(!id){pmsg('Choose a saved layout first.');return}const p=(lget(PK)||[]).find(x=>x.id==id);if(!p)return;BS[p.sec]=p.sec=='t'?fixT(p.s):fixP(p.s);BS.sec=p.sec;NR=100;sections();ctl();res();persist();pmsg('Opened "'+p.name+'".')}
-function delP(){const id=(document.querySelector('#bv [data-c=pl]')||{}).value;if(!id){pmsg('Choose a saved layout first.');return}lset(PK,(lget(PK)||[]).filter(x=>x.id!=id));ctl();pmsg('Deleted.')}
-function expP(){const a=lget(PK)||[];if(!a.length){pmsg('Nothing saved yet.');return}const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({builderLayouts:a},null,1)],{type:'application/json'}));l.download='builder-layouts.json';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1500);pmsg('Exported '+a.length+' layout'+(a.length>1?'s':'')+'.')}
-async function impP(f){if(!f)return;try{const j=JSON.parse(await f.text()),a=lget(PK)||[];let n=0;(j.builderLayouts||[]).forEach(p=>{if(p&&p.name&&(p.sec=='t'||p.sec=='p')&&p.s&&!a.some(x=>x.id==p.id)){a.push({id:String(p.id||'p'+Date.now().toString(36)+n),name:String(p.name).slice(0,60),sec:p.sec,s:p.s});n++}});lset(PK,a);ctl();pmsg('Imported '+n+' layout'+(n==1?'':'s')+'.')}catch(_){pmsg('That file is not a layouts export.')}}
+function saveP(){const n=(document.getElementById('b-pn').value||'').trim().slice(0,60);if(!n){pmsg('Type a name first.');return}
+ const a=readPresets(),o=a.find(p=>p.sec==BS.sec&&p.name.toLowerCase()==n.toLowerCase()),rec={id:o?o.id:'p'+Date.now().toString(36),name:n,sec:BS.sec,s:JSON.parse(JSON.stringify(cur()))};
+ if(o)a[a.indexOf(o)]=rec;else a.push(rec);writePresets(a);const ok=readPresets().some(p=>p.id==rec.id);FN='';ctl();
+ pmsg(ok?(o?'Updated "'+n+'". ':'Saved "'+n+'". ')+'It will be here next time you open this page on this browser.':'Could not save: this browser is blocking storage.')}
+function loadP(id){const p=readPresets().find(x=>x.id==id);if(!p)return;const c=JSON.parse(JSON.stringify(p.s));BS[p.sec]=p.sec=='t'?fixT(c):fixP(c);BS.sec=p.sec;NR=100;sections();ctl();res();persist();pmsg('Opened "'+p.name+'".')}
+function delP(id){const p=readPresets().find(x=>x.id==id);writePresets(readPresets().filter(x=>x.id!=id));ctl();pmsg(p?'Deleted "'+p.name+'".':'Deleted.')}
+function expP(){const a=readPresets();if(!a.length){pmsg('Nothing saved yet.');return}const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({builderLayouts:a},null,1)],{type:'application/json'}));l.download='builder-saved-tables.json';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove()},1500);pmsg('Exported '+a.length+' saved item'+(a.length>1?'s':'')+'.')}
+async function impP(f){if(!f)return;try{const j=JSON.parse(await f.text()),a=readPresets();let n=0;(j.builderLayouts||[]).forEach(p=>{if(p&&p.name&&(p.sec=='t'||p.sec=='p')&&p.s&&!a.some(x=>x.id==p.id)){const c=JSON.parse(JSON.stringify(p.s));a.push({id:String(p.id||'p'+Date.now().toString(36)+n),name:String(p.name).slice(0,60),sec:p.sec,s:p.sec=='t'?fixT(c):fixP(c)});n++}});writePresets(a);ctl();pmsg('Imported '+n+' saved item'+(n==1?'':'s')+'.')}catch(_){pmsg('That file is not a Builder export.')}}
 
 /* ---------- events ---------- */
 function setDs(ds){const s=BS.sec=='t'?tDef(ds):pDef(ds);BS[BS.sec]=s;NR=100}
@@ -1231,13 +1281,14 @@ function onClick(e){const t=e.target.closest('[data-c]');if(!t||/^(SELECT|INPUT)
  if(c=='more'){NR+=200;res();return}
  if(c=='va'){const n=FM(s.ds).list.find(f=>f.t=='n');s.vals.push(n?{a:'sum',k:n.k,l:'',f:n.f}:{a:'count',k:'',l:'',f:'auto'});ctl();res();persist();return}
  if(c=='vx'){if(s.vals.length>1)s.vals.splice(i,1);ctl();res();persist();return}
- if(c=='sv')return saveP();if(c=='ld')return loadP();if(c=='dl')return delP();if(c=='xe')return expP();
+ if(c=='sv')return saveP();if(c=='ld')return loadP(t.dataset.id);if(c=='dl')return delP(t.dataset.id);if(c=='xe')return expP();
  if(c=='xi')return document.getElementById('b-imp').click();
  if(c=='dx')return dX();if(c=='dc')return dC();if(c=='cp')return dP()}
 function onChange(e){const t=e.target,c=t.dataset&&t.dataset.c;if(!c)return;const i=+t.dataset.i,s=cur(),by=FM(s.ds).by,v=t.type=='checkbox'?t.checked:t.value;
  const redo=()=>{ctl();res();persist()};
  if(c=='ds'){setDs(v);slow(()=>{ctl();res();persist()},'Loading data\u2026');return}
  if(c=='test'){BS.test=v;slow(res,'Updating\u2026');persist();return}
+ if(c=='ck'){const k=t.dataset.k;if(t.checked){if(!s.cols.some(x=>x.k==k))s.cols.push({k,l:'',f:dfmt(s.ds,k)})}else s.cols=s.cols.filter(x=>x.k!=k);return redo()}
  if(c=='fk'){const f=s.filters[i],m=by[v];f.k=v;f.op=OP0[m.t];f.v=[];return redo()}
  if(c=='fo'){const f=s.filters[i];f.op=v;f.v=v=='in'||v=='nin'?[]:'';return redo()}
  if(c=='fv'){s.filters[i].v=v;return resSoon()}
@@ -1255,6 +1306,8 @@ function onChange(e){const t=e.target,c=t.dataset&&t.dataset.c;if(!c)return;cons
  if(c=='ptop'){s.top=Math.max(0,parseInt(v)||0);return redo()}
  if(c=='prt'){s.rt=v;return redo()}if(c=='pct'){s.ct=v;return redo()}}
 function onInput(e){const t=e.target,c=t.dataset&&t.dataset.c;if(!c)return;const i=+t.dataset.i,s=cur();
+ if(c=='fs'){FQ=t.value;applyFq();return}
+ if(c=='pn'){FN=t.value;return}
  if(c=='cl'){s.cols[i].l=t.value;return resSoon()}
  if(c=='prl'){s.rl[i]=t.value;return resSoon()}
  if(c=='pcl'){s.cl=t.value;return resSoon()}
@@ -1262,9 +1315,126 @@ function onInput(e){const t=e.target,c=t.dataset&&t.dataset.c;if(!c)return;const
  if(c=='fv'&&t.type!='date'){s.filters[i].v=t.value;return resSoon()}}
 
 let wired=false;
-function wire(){if(wired)return;wired=true;const b=bv();b.addEventListener('click',onClick);b.addEventListener('change',onChange);b.addEventListener('input',onInput);
+function wire(){if(wired)return;wired=true;const b=bv();b.addEventListener('click',onClick);b.addEventListener('change',onChange);b.addEventListener('input',onInput);b.addEventListener('toggle',e=>{if(e.target.id=='b-pick')FO=e.target.open},true);
  document.getElementById('b-imp').addEventListener('change',e=>{impP(e.target.files[0]);e.target.value=''})}
 window.renderB=function(){if(!D.outlets.length)return;initState();wire();sections();ctl();res()};
+})();
+
+/* ===== Access by HQ: one password per HQ, one shared login box ===== */
+(()=>{
+const AL='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+const rnd=n=>{let s='';while(s.length<n){for(const x of crypto.getRandomValues(new Uint8Array(32))){if(x<224&&s.length<n)s+=AL[x%56]}}return s};
+const genPw=()=>[0,1,2,3].map(()=>rnd(4)).join('-');
+const unhex=s=>Uint8Array.from(String(s).match(/../g)||[],x=>parseInt(x,16));
+const okH=h=>h&&h!='Unmapped'&&h!='(HQ not set)'?h:null;
+
+/* One slow password step gives both a lookup tag and the data key. */
+async function derive(pw,salt){
+ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,512));
+ const key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
+ const t=new Uint8Array(await crypto.subtle.digest('SHA-256',bits.slice(32)));
+ return{key,tag:hex(t.slice(0,16))}}
+async function encP(obj,key){const pt=await gz(new TextEncoder().encode(JSON.stringify(obj))),iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,pt)),out=new Uint8Array(17+ct.length);out.set(new TextEncoder().encode('FDB3'),0);out[4]=1;out.set(iv,5);out.set(ct,17);return out}
+async function decP(buf,key){const u=new Uint8Array(buf);if(new TextDecoder().decode(u.slice(0,4))!='FDB3')throw new Error('format');return JSON.parse(new TextDecoder().decode(await gunz(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(5,17)},key,u.slice(17))))))}
+
+/* ---------- owner side: which HQ does every raw row belong to? ---------- */
+const hqList=()=>{const m=new Map();D.outlets.forEach(o=>{const h=okH(o.hq);if(h)m.set(h,(m.get(h)||0)+1)});return[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0]))};
+function assign(){
+ const KS=['outlets','users','vouchers','rx','np','pv','rv'],A={};KS.forEach(k=>A[k]=new Map());
+ const VF=new Map((D.allV||[]).map(v=>[v.code,v])),oh=o=>okH(o&&o.hq),vOut=c=>D.byId.get((VF.get(c)||{}).oid);
+ const evO=e=>e.o||((e.vs||[]).find(x=>x.st=='used'&&x.o)||{}).o||(e.code&&VF.get(e.code)&&D.byId.get(VF.get(e.code).oid))||null,
+  geo=(st,ct)=>{const r=rRule(st,ct);return r?r.hq:null},evH=e=>{const o=e.nc?evO(e):e.o;return okH(o?o.hq:geo(e.st,e.ct))};
+ D.outlets.forEach(o=>A.outlets.set(o.r,oh(o)));
+ (raw.users||[]).forEach(r=>A.users.set(r,oh(D.byId.get(g(r,'idoperator')))));
+ (raw.vouchers||[]).forEach((r,i)=>{const v=(D.allV||[])[i];A.vouchers.set(r,v?oh(D.byId.get(v.oid)):null)});
+ const byId=new Map(),byCode=new Map();
+ C.ev.forEach(e=>{const np=e.kind=='Nutrition plan';if(e.rw)A[np?'np':'rx'].set(e.rw,evH(e));if(np&&e.id)byId.set(e.id,e);if(!np)(e.vs||[]).forEach(v=>byCode.set(v.code,e))});
+ let cross=0;
+ (raw.pv||[]).forEach(r=>{const pl=byId.get(g(r,'proposal')),h=pl?evH(pl):oh(vOut(g(r,'code')));A.pv.set(r,h);const vh=oh(vOut(g(r,'code')));if(h&&vh&&h!=vh)cross++});
+ (raw.rv||[]).forEach(r=>{const e=byCode.get(g(r,'code')),h=e?evH(e):oh(vOut(g(r,'code')));A.rv.set(r,h);const vh=oh(vOut(g(r,'code')));if(h&&vh&&h!=vh)cross++});
+ const none={};KS.forEach(k=>{none[k]=(raw[k]||[]).filter(r=>!A[k].get(r)).length});
+ return{A,cross,none}}
+
+/* The HQ mapping is shipped as explicit rows, so every view shows exactly what the owner copy shows. */
+function groupRaw(h,A){
+ const all=h===null,mine=(k,r)=>all?true:A[k].get(r)===h,out={};
+ ['outlets','users','vouchers','rx','np','pv','rv'].forEach(k=>{if(raw[k])out[k]=raw[k].filter(r=>mine(k,r))});
+ if(all&&raw.cust)out.cust=raw.cust;
+ const hs=all?hqList().map(x=>x[0]):[h];
+ out.hq=hs.map(x=>({'used in':'(hq) '+x,hq:x,'rbm/ abm':(rL.ho||{})[x]||''}));
+ const ov=[],pairs=new Set(),addPair=(st,ct,hq)=>{const k=st+'|'+ct;if(pairs.has(k))return;pairs.add(k);ov.push({'outlet id':'',level:'city',hq,state:st,city:ct})};
+ D.outlets.forEach(o=>{const oh=okH(o.hq);if(!oh||!(all||A.outlets.get(o.r)===h))return;ov.push({'outlet id':o.id,level:'outlet',hq:o.hq,state:o.state,city:o.city});const r=rRule(o.state,o.city);if(r&&r.hq&&(all||r.hq===h))addPair(o.state,o.city,r.hq)});
+ C.ev.forEach(e=>{const k=e.kind=='Nutrition plan'?'np':'rx';if(!(all||A[k].get(e.rw)===h))return;const r=rRule(e.st,e.ct);if(r&&r.hq&&(all||r.hq===h))addPair(e.st,e.ct,r.hq)});
+ out.ov=ov;return out}
+
+async function pack(sub,key,id,files){
+ const MAX=(window.__PARTMAX||18)*1048576,RAWCAP=48e6;
+ const add=async its=>{const b=await encP({v:3,id,items:its},key);if(b.length<=MAX)files.push(b);else if(its.length>1){const h=its.length>>1;await add(its.slice(0,h));await add(its.slice(h))}else if(its[0].rows.length>1){const h=its[0].rows.length>>1;await add([{kind:its[0].kind,rows:its[0].rows.slice(0,h)}]);await add([{kind:its[0].kind,rows:its[0].rows.slice(h)}])}else files.push(b)};
+ let cur=[sub._meta],len=0,dropped=0;const flush=async()=>{if(!cur.length)return;const x=cur;cur=[];len=0;await add(x)};
+ for(const k of Object.keys(sub)){if(k=='_meta')continue;const pr=prune(k,sub[k]);dropped+=pr.drop;for(let i=0;i<pr.rows.length;i+=10000){const ch=pr.rows.slice(i,i+10000),l=JSON.stringify(ch).length;if(len+l>RAWCAP)await flush();cur.push({kind:k,rows:ch});len+=l}}
+ await flush();return dropped}
+
+/* ---------- owner panel ---------- */
+const PW={},has=()=>!!(D&&D.outlets&&D.outlets.length);
+const q2=s=>document.querySelector(s);
+function drawTable(){const t=q2('#acc-t');if(!t)return;
+ if(!has()){t.innerHTML='<tbody><tr><td>Load your files first.</td></tr></tbody>';return}
+ const L=hqList();
+ t.innerHTML=`<thead><tr><th>HQ</th><th>RBM/ABM</th><th class="r">Outlets</th><th>Password for this HQ</th></tr></thead><tbody>${L.map(([h,n])=>`<tr><td>${xs(h)}</td><td>${xs((rL.ho||{})[h]||'')}</td><td class="r">${nf(n)}</td><td><input type="text" class="acc-pw" data-h="${xs(h)}" value="${xs(PW[h]||'')}" placeholder="leave empty for no access" autocomplete="off" spellcheck="false" style="width:260px;font-family:monospace"></td></tr>`).join('')}</tbody>`}
+function genAll(){if(!has()){q2('#acc-m').textContent='Load your files first.';return}
+ PW['*']=genPw();q2('#acc-s').value=PW['*'];hqList().forEach(([h])=>PW[h]=genPw());drawTable();q2('#acc-m').textContent='Passwords generated. They are not saved anywhere, so export now: the export also downloads the password list.'}
+const csvq=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+async function exportAll(){
+ const m=q2('#acc-m'),btn=q2('#acc-x');
+ if(!(raw.outlets&&has())){m.textContent='Load your files first.';return}
+ if(!(window.crypto&&crypto.subtle&&window.CompressionStream)){m.textContent='This browser cannot encrypt here. Open the file in a recent Chrome or Edge.';return}
+ const G=[{h:null,label:'Senior management',owner:'',pw:(q2('#acc-s').value||'').trim()}];
+ document.querySelectorAll('.acc-pw').forEach(i=>{const p=i.value.trim();if(p)G.push({h:i.dataset.h,label:i.dataset.h+' HQ',owner:(rL.ho||{})[i.dataset.h]||'',pw:p})});
+ if(!G[0].pw){m.textContent='Set the senior management password (or press Generate all).';return}
+ const short=G.filter(x=>x.pw.length<12);if(short.length){m.textContent='Every password needs 12 or more characters: '+short.map(x=>x.label).join(', ')+'.';return}
+ const seen=new Map();for(const x of G){if(seen.has(x.pw)){m.textContent='"'+x.label+'" and "'+seen.get(x.pw)+'" have the same password. Each one must be different, or the page cannot tell them apart.';return}seen.set(x.pw,x.label)}
+ btn.disabled=true;
+ try{
+  m.textContent='Working out which HQ each record belongs to...';await new Promise(r=>setTimeout(r,30));
+  const{A,cross,none}=assign(),salt=crypto.getRandomValues(new Uint8Array(16)),id=hex(crypto.getRandomValues(new Uint8Array(6))),dir={v:3,id,salt:hex(salt),exported:new Date().toISOString(),g:[]},files=[],rows=[];let dropped=0;
+  for(const x of G){
+   m.textContent='Encrypting '+x.label+' ('+(rows.length+1)+' of '+G.length+')...';
+   const{key,tag}=await derive(x.pw,salt),sub=groupRaw(x.h,A);sub._meta={kind:'_meta',rows:[{label:x.label,owner:x.owner,scope:x.h===null?'all':'hq'}]};
+   const parts=[];dropped=await pack(sub,key,id,parts);
+   const tagN=hex(crypto.getRandomValues(new Uint8Array(4))),names=parts.map((_,i)=>'p-'+tagN+'-'+String(i+1).padStart(3,'0')+'.enc');
+   dir.g.push({t:tag,p:names});parts.forEach((d,i)=>files.push({name:names[i],data:d}));
+   rows.push([x.label,x.owner,x.pw,x.h===null?D.outlets.length:(hqList().find(y=>y[0]==x.h)||[0,0])[1]])}
+  const zip=zipStore([{name:'access.json',data:new TextEncoder().encode(JSON.stringify(dir))},...files]);
+  await saveBlob('access-bundles.zip',zip,'application/zip');
+  const csv='\ufeff'+[['Access','RBM/ABM','Password','Outlets'],...rows].map(r=>r.map(csvq).join(',')).join('\r\n');
+  await saveBlob('access-passwords.csv',new TextEncoder().encode(csv),'text/csv');
+  const tot=files.reduce((s,f)=>s+f.data.length,0),un=Object.values(none).reduce((s,n)=>s+n,0);
+  m.textContent='Saved access-bundles.zip ('+G.length+' passwords, '+files.length+' data files, '+(tot/1048576).toFixed(1)+' MB) and access-passwords.csv. Upload every file in the zip to your host, replacing the old ones, and delete the old manifest.json and part files. Keep access-passwords.csv private and never upload it. '+nf(un)+' records have no HQ (unmapped outlets) and only senior management sees them; '+nf(cross)+' vouchers were created in one HQ and used in another, so each HQ sees its own side of them.'}
+ catch(e){m.textContent='Could not export: '+((e&&e.message)||'error')}
+ btn.disabled=false}
+function wirePanel(){
+ const a=q2('#acc');if(!a||a.dataset.w)return;a.dataset.w=1;
+ a.addEventListener('toggle',()=>{if(a.open)drawTable()});
+ q2('#acc-gen').onclick=genAll;q2('#acc-x').onclick=exportAll;
+ q2('#acc-s').oninput=e=>{PW['*']=e.target.value};
+ q2('#acc-t').addEventListener('input',e=>{const i=e.target;if(i.classList.contains('acc-pw'))PW[i.dataset.h]=i.value})}
+wirePanel();
+
+/* ---------- hosted page: one password box, the password decides what loads ---------- */
+window.accTry=async(p,m,b)=>{
+ let ac;try{const r=await fetch('access.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)return false;ac=await r.json()}catch(e){return false}
+ if(!ac||ac.v!==3||!Array.isArray(ac.g))return false;
+ const{key,tag}=await derive(p,unhex(ac.salt)),g0=ac.g.find(x=>x.t===tag);
+ if(!g0){m.textContent='Wrong password.';return true}
+ const tmp={};let meta={label:'Team',owner:''},n=0;
+ for(const f of g0.p){m.textContent='Loading part '+(++n)+' of '+g0.p.length+'...';let r;try{r=await fetch(f+'?v='+ac.id,{cache:'no-store'});if(!r.ok)throw 0}catch(e){m.textContent='Could not load '+f+'. If the data was just updated, try again in a few minutes.';return true}
+  const o=await decP(await r.arrayBuffer(),key);if(o.id!==ac.id){m.textContent='The data is being updated. Try again in a few minutes.';return true}
+  for(const it of o.items){if(it.kind=='_meta'){meta=it.rows[0]||meta;continue}const a=tmp[it.kind]??=[];for(const x of it.rows)a.push(x)}}
+ for(const k of Object.keys(tmp))if(KN[k]){raw[k]=tmp[k];M[k]={name:k}}
+ window.ACCESS=meta;const bt=document.querySelector('.bt');if(bt)bt.textContent=meta.label+' dashboard';document.title=meta.label+' dashboard';
+ $('#tinfo').textContent='View only. '+meta.label+(meta.owner?' ('+meta.owner+')':'')+'. Data updated '+new Date(ac.exported).toLocaleString();
+ $('#lock').hidden=true;$('#lpw').value='';await safeBuild('Building dashboard\u2026');return true};
 })();
 
 </script></main>
@@ -1274,7 +1444,7 @@ window.renderB=function(){if(!D.outlets.length)return;initState();wire();section
 </div></footer>
 <div id="toasts" aria-live="polite"></div>
 <button type="button" id="btt" aria-label="Back to top" title="Back to top" hidden>&#8593;</button>
-<div id="cookie" role="region" aria-label="Cookie notice" hidden><div class="cin"><p>This page keeps your saved data, your display choices and this answer in your browser. Nothing is sent to a server. Accept all to also remember the campaign tags (UTM) of the link you arrived on, for this visit.</p><div class="cb"><button type="button" class="pri" id="ck-all">Accept all</button><button type="button" id="ck-ess">Essential only</button></div></div></div>
+<div id="cookie" role="region" aria-label="Cookie notice" hidden><div class="cin"><p>This page keeps your saved data, your display choices, any Builder tables you save (also in a small cookie) and this answer in your browser. Nothing is sent to a server. Accept all to also remember the campaign tags (UTM) of the link you arrived on, for this visit.</p><div class="cb"><button type="button" class="pri" id="ck-all">Accept all</button><button type="button" id="ck-ess">Essential only</button></div></div></div>
 <dialog id="dlg-contact" aria-labelledby="ct-h"><h2 id="ct-h">Contact us</h2>
 <form id="cform" novalidate>
 <div id="c-sum" class="errbox" role="alert" hidden><b aria-hidden="true">!</b><span id="c-sumt">Please fix the highlighted fields.</span></div>
